@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="shell-type" content="web_standard" />
+  <title>RESQFOOD — Makan Enak, Hemat 70%, Kurangi Sampah Makanan</title>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet"
+  />
+
+  <!-- Base Styles -->
+  <style>
+    @layer base {
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+
+  <!-- Tailwind CSS & Theme Configuration -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#003820',
+            'on-primary': '#ffffff',
+            'primary-container': '#0f5132',
+            'on-primary-container': '#84c39b',
+            'primary-fixed': '#b0f1c7',
+            'primary-fixed-dim': '#95d4ac',
+            'on-primary-fixed': '#002111',
+            'on-primary-fixed-variant': '#0f5132',
+            'inverse-primary': '#95d4ac',
+
+            secondary: '#a63b00',
+            'on-secondary': '#ffffff',
+            'secondary-container': '#fc671e',
+            'on-secondary-container': '#561b00',
+            'secondary-fixed': '#ffdbce',
+            'secondary-fixed-dim': '#ffb598',
+            'on-secondary-fixed': '#370e00',
+            'on-secondary-fixed-variant': '#7f2b00',
+
+            tertiary: '#00391f',
+            'on-tertiary': '#ffffff',
+            'tertiary-container': '#00522f',
+            'on-tertiary-container': '#65c88f',
+            'tertiary-fixed': '#93f7ba',
+            'tertiary-fixed-dim': '#77da9f',
+            'on-tertiary-fixed': '#002110',
+            'on-tertiary-fixed-variant': '#00522f',
+
+            background: '#f9f9ff',
+            'on-background': '#111c2d',
+            surface: '#f9f9ff',
+            'on-surface': '#111c2d',
+            'surface-variant': '#d8e3fb',
+            'on-surface-variant': '#404942',
+            'surface-bright': '#f9f9ff',
+            'surface-dim': '#cfdaf2',
+            'surface-tint': '#2d6a48',
+            'surface-container-lowest': '#ffffff',
+            'surface-container-low': '#f0f3ff',
+            'surface-container': '#e7eeff',
+            'surface-container-high': '#dee8ff',
+            'surface-container-highest': '#d8e3fb',
+
+            'inverse-surface': '#263143',
+            'inverse-on-surface': '#ecf1ff',
+            outline: '#707971',
+            'outline-variant': '#c0c9c0',
+
+            error: '#ba1a1a',
+            'on-error': '#ffffff',
+            'error-container': '#ffdad6',
+            'on-error-container': '#93000a',
+          },
+          borderRadius: {
+            DEFAULT: '0.25rem',
+            lg: '0.5rem',
+            xl: '0.75rem',
+            full: '9999px',
+          },
+          spacing: {
+            'space-2xs': '0.25rem',
+            'space-xs': '0.5rem',
+            'space-sm': '0.75rem',
+            'space-md': '1rem',
+            'space-lg': '1.5rem',
+            'space-xl': '2rem',
+            'space-2xl': '3rem',
+            'space-3xl': '4.5rem',
+            gutter: '1.5rem',
+            'gutter-lg': '2rem',
+            margin: '2.5rem',
+            'margin-lg': '4rem',
+          },
+          fontFamily: {
+            'display-hero': ['Plus Jakarta Sans', 'sans-serif'],
+            'metric-display': ['Plus Jakarta Sans', 'sans-serif'],
+            'headline-xl': ['Plus Jakarta Sans', 'sans-serif'],
+            'headline-lg': ['Plus Jakarta Sans', 'sans-serif'],
+            'headline-md': ['Plus Jakarta Sans', 'sans-serif'],
+            'headline-sm': ['Plus Jakarta Sans', 'sans-serif'],
+            'body-lg': ['Plus Jakarta Sans', 'sans-serif'],
+            'body-md': ['Plus Jakarta Sans', 'sans-serif'],
+            'body-sm': ['Plus Jakarta Sans', 'sans-serif'],
+            'label-lg': ['Plus Jakarta Sans', 'sans-serif'],
+            'label-md': ['Plus Jakarta Sans', 'sans-serif'],
+            'label-sm': ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          fontSize: {
+            'display-hero': ['3.5rem', { lineHeight: '1.15', letterSpacing: '-0.03em', fontWeight: '800' }],
+            'metric-display': ['2.25rem', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '800' }],
+            'headline-xl': ['2.5rem', { lineHeight: '1.2', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'headline-lg': ['2rem', { lineHeight: '1.25', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['1.5rem', { lineHeight: '1.3', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'headline-sm': ['1.25rem', { lineHeight: '1.35', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'body-lg': ['1.125rem', { lineHeight: '1.6', letterSpacing: '-0.005em', fontWeight: '400' }],
+            'body-md': ['1rem', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '400' }],
+            'body-sm': ['0.875rem', { lineHeight: '1.45', letterSpacing: '0', fontWeight: '400' }],
+            'label-lg': ['0.875rem', { lineHeight: '1.25', letterSpacing: '0.01em', fontWeight: '600' }],
+            'label-md': ['0.75rem', { lineHeight: '1.2', letterSpacing: '0.02em', fontWeight: '700' }],
+            'label-sm': ['0.6875rem', { lineHeight: '1.15', letterSpacing: '0.03em', fontWeight: '700' }],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col">
+  <!-- ===================================================================== -->
+  <!-- HEADER & MAIN NAVIGATION                                              -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-20 max-w-[1440px] mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+      <!-- Brand & Location Picker -->
+      <div class="flex items-center gap-6">
+        <a href="#beranda" data-nav="beranda" class="flex items-center gap-3 cursor-pointer">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEmYfreoz0j2loZKNqh0jDS_ihgAHVRZ8xAjZOIRDmz37ShBtgNOJgshLLUz0bsRBfSLswKlEYktnRy4zf3sn1MwrzH8djNumPiB_hciGF3QoFqus-pA1HzhQFG8MrgJUo-wl3l4ZwNxuY1_xysYuNmjU77ugbbMcQFyAEWf6UZMfoDLoUDWU3o_MikU4607a04llxIosTjKt8aM8BO5g1j_bctCz8BGg1C0k1j1Mv9zWoLVjVnGUxjA"
+            alt="RESQFOOD Brand Logo"
+            class="h-10 w-auto object-contain"
+          />
+          <span class="font-headline-sm text-headline-sm text-primary tracking-tight font-extrabold">
+            RESQFOOD
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-label-md font-label-md"
+        >
+          <span class="material-symbols-outlined text-base text-secondary">location_on</span>
+          <span>Jakarta Selatan (5 km)</span>
+          <span class="material-symbols-outlined text-sm text-outline">expand_more</span>
+        </button>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav id="main-nav" class="hidden lg:flex items-center gap-2" aria-label="Navigasi Utama">
+        <a
+          href="#beranda"
+          data-nav="beranda"
+          class="nav-link px-4 py-2 transition-all font-semibold rounded-lg text-base text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"
+        >
+          Beranda
+        </a>
+        <a
+          href="#jelajah-surplus"
+          data-nav="jelajah-surplus"
+          class="nav-link px-4 py-2 text-base font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all rounded-lg"
+        >
+          Jelajah Surplus
+        </a>
+        <a
+          href="#mitra-fnb"
+          data-nav="mitra-fnb"
+          class="nav-link px-4 py-2 text-base font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all rounded-lg"
+        >
+          Mitra F&B
+        </a>
+        <a
+          href="#donasi-komunitas"
+          data-nav="donasi-komunitas"
+          aria-current="page"
+          class="nav-link px-4 py-2 text-base font-semibold transition-all rounded-lg bg-primary-container text-on-primary-container"
+        >
+          Donasi Komunitas
+        </a>
+      </nav>
+
+      <!-- Header Actions & Profile -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#jelajah-surplus"
+          data-nav="jelajah-surplus"
+          class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-secondary-container text-on-primary font-semibold text-base hover:bg-secondary transition-all shadow-[0_4px_14px_0_rgba(232,89,12,0.35)]"
+        >
+          Pesan Makanan
+        </a>
+        <div class="flex items-center gap-2 pl-2">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfIdUz0gb6mGnT8JRXIqt4ZeBKE04P5aTlK6nid0Ksi4eHU3B6NBSQxNiUea3WuGe19WxU9QIasOv-qiAxzTu9xJjTF3sfrmWScsIrAFEwHedc-eVHvHBzZrwbrDEh-CkL0JWAds5VuDexJHl60QXH-13o3ayeAzexQVeaW6pBPKm_KEwYmPt9jMPJuKYUofJqJOcYj7ImWCEjM2E3con7D0FEczkuJ9lxdCQggN7NYsLWEYcmL1AI5w"
+            alt="Foto Profil Pengguna"
+            class="w-9 h-9 rounded-full object-cover ring-2 ring-primary-fixed"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav
+      aria-label="Navigasi Mobile"
+      class="lg:hidden border-t border-surface-container bg-surface/95 px-4 py-2 flex items-center gap-2 overflow-x-auto"
+    >
+      <a
+        href="#beranda"
+        data-nav="beranda"
+        class="nav-link whitespace-nowrap px-3 py-1.5 text-sm font-semibold rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"
+      >
+        Beranda
+      </a>
+      <a
+        href="#jelajah-surplus"
+        data-nav="jelajah-surplus"
+        class="nav-link whitespace-nowrap px-3 py-1.5 text-sm font-semibold rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"
+      >
+        Jelajah Surplus
+      </a>
+      <a
+        href="#mitra-fnb"
+        data-nav="mitra-fnb"
+        class="nav-link whitespace-nowrap px-3 py-1.5 text-sm font-semibold rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"
+      >
+        Mitra F&B
+      </a>
+      <a
+        href="#donasi-komunitas"
+        data-nav="donasi-komunitas"
+        aria-current="page"
+        class="nav-link whitespace-nowrap px-3 py-1.5 text-sm font-semibold rounded-lg bg-primary-container text-on-primary-container"
+      >
+        Donasi Komunitas
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT (SPA VIEWS)                                              -->
+  <!-- ===================================================================== -->
+  <main class="w-full pt-28 lg:pt-20 bg-surface flex-1">
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 1: BERANDA                                                     -->
+    <!-- ------------------------------------------------------------------- -->
+    <div id="page-beranda" class="spa-page hidden">
+      <!-- Hero Section -->
+      <section class="w-full bg-surface-container-low py-20 lg:py-28">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 space-y-8">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-on-surface tracking-tight leading-tight">
+                Makan Enak, Hemat <span class="text-secondary-container">70%</span>, Kurangi Sampah Makanan
+              </h1>
+              <p class="text-xl text-on-surface-variant leading-relaxed max-w-xl">
+                Nikmati makanan segar berkualitas dari restoran dan toko roti pilihan sebelum jam tutup, dengan harga jauh lebih hemat.
+              </p>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <a
+                  href="#jelajah-surplus"
+                  data-nav="jelajah-surplus"
+                  class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg shadow-[0_4px_14px_0_rgba(232,89,12,0.35)] hover:bg-secondary transition-all"
+                >
+                  <span class="material-symbols-outlined text-2xl">shopping_bag</span>
+                  <span>Lihat Makanan Tersedia</span>
+                </a>
+                <a
+                  href="#mitra-fnb"
+                  data-nav="mitra-fnb"
+                  class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-surface-container-lowest text-on-surface font-bold text-lg shadow-sm hover:bg-surface-container transition-all"
+                >
+                  <span class="material-symbols-outlined text-primary text-2xl">storefront</span>
+                  <span>Daftar Mitra Resto</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-xl bg-surface-container-highest">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa1lgj3Kh_df4jAhfNgn6JHIy1_ZGWBiZzZMtDBCBDtk1MVP8-XkD270G_ZAx-10fezvgqDLM2zX4Kr4sPzBvv0tz5TEgJRgky-KCxTWxmUwVs3zS0wNNn5_S-6sHRHyZsXuyqGOxcoEDtMCk8awcJxR0Nl08DxCYVj8tfnA-WkIAiG1JXddiILZ3orsURJH849LFn7IWu-v_wwYqx7vGjHrz3a3uiP9HLc2ha96sYDXE53gd-oSun6A"
+                  alt="Makanan segar berkualitas dari restoran dan toko roti mitra RESQFOOD"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact Metrics -->
+      <section class="w-full bg-surface py-16 lg:py-20">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm text-center space-y-2">
+              <div class="text-4xl lg:text-5xl font-extrabold text-primary">142.850+</div>
+              <div class="text-lg font-semibold text-on-surface-variant">Makanan Terselamatkan</div>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm text-center space-y-2">
+              <div class="text-4xl lg:text-5xl font-extrabold text-secondary">680+</div>
+              <div class="text-lg font-semibold text-on-surface-variant">Mitra Restoran</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nearby Surplus Food -->
+      <section id="makanan-terdekat" class="w-full max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-24">
+        <div class="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-on-surface">Makanan Surplus Terdekat</h2>
+            <p class="text-lg text-on-surface-variant mt-2">
+              Pilih paket makanan segar di sekitar Anda dan ambil langsung di toko.
+            </p>
+          </div>
+          <a
+            href="#jelajah-surplus"
+            data-nav="jelajah-surplus"
+            class="inline-flex items-center gap-2 text-lg font-bold text-primary hover:text-primary-container transition-colors"
+          >
+            <span>Lihat Semua Paket</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <article class="flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <div class="relative w-full aspect-[16/10] bg-surface-container">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5R0Hyj1kIZU5BGrGWS2JTHVM99PUuiBo6Fl-uiv2U-PgH_jo267ufb7UppiuXU39BNDhqxnWFsH4-Eui5OjvEdpqG0YcphRDCZ1uq6F4Z8JJWuEBUXGlRueG-KFFncM3nWsnj4T19Mwk9EVrxFomxcJoZ5BPNFlCL8YPdudBCQSCXqI66lfvsaGe50y2y5zyMXTpdydGjOGl9ywNCa2qR3hk2OPOjInff00b7PBfQnQWrYD6C2gA6jQ"
+                alt="Artisan Sourdough & Croissant Mystery Bag"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
+                Diskon 68%
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="text-base font-bold text-primary">Bonjour Bakery • Senopati</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Roti & Croissant Segar</h3>
+                <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
+                  <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
+                  <span>Ambil: <strong class="text-on-surface">20:30 - 21:30 WIB</strong></span>
+                </div>
+              </div>
+              <div class="space-y-4 pt-4 border-t border-surface-container">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-2xl font-extrabold text-primary">Rp 39.000</span>
+                  <span class="text-base text-outline line-through">Rp 120.000</span>
+                </div>
+                <button
+                  type="button"
+                  data-item="Paket Roti & Croissant Segar (Bonjour Bakery)"
+                  class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
+                >
+                  Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <div class="relative w-full aspect-[16/10] bg-surface-container">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaLLi3cK_qyFdYH5Tcq5uop2XLVwFZe27RUEUbC2SvAYe7E0PXn6yLLXtTmA8ZrdAzgtXOlNqPMfj2rRoYWjJHHLciYKzMWi9kg7cp2fJYhBKs1GoFtu4ajFFHLctFxWg6coxkV3dsYOit5iJEvNLhLyjNKu9VUtbtTc7rvjrITuTdZmDwp9p_YfPbQmzsesRcDzBXPZ4D45VbgHAR6gpdjkP220G-GaxM6FOO_tmt0zH3OAWsXERy2A"
+                alt="Premium Japanese Bento & Donburi Set"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
+                Diskon 63%
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="text-base font-bold text-primary">Tokyo Kitchen • SCBD</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Bento & Donburi Malam</h3>
+                <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
+                  <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
+                  <span>Ambil: <strong class="text-on-surface">21:00 - 22:00 WIB</strong></span>
+                </div>
+              </div>
+              <div class="space-y-4 pt-4 border-t border-surface-container">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-2xl font-extrabold text-primary">Rp 35.000</span>
+                  <span class="text-base text-outline line-through">Rp 95.000</span>
+                </div>
+                <button
+                  type="button"
+                  data-item="Paket Bento & Donburi Malam (Tokyo Kitchen)"
+                  class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
+                >
+                  Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <div class="relative w-full aspect-[16/10] bg-surface-container">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZrydDtQwt3JytOgthBAudKOTu75CFpzklbMuU7toHhUlgMTdQj2UyWZ2LrY3dZZAwXpNlNGiZpKe0P_LI7BoZnJVg2N5T4xVxbaPAnTaPU34BmtMTtDo1s-aFIIWzmM_bHw9B2ua_bk8SVxkSc8uV1-83urWYKffv5bM3WWRcx3CJi1XyvToLo0fBX-gKr05FHTaEfZeVnhAhBxR1Gyu9jUqMRoMp31cXhZidL9qeeQq6YFVRZDX6Qw"
+                alt="Fresh Organic Produce & Fruit Basket"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
+                Diskon 70%
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="text-base font-bold text-primary">Kemang Fresh Mart</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Sayur & Buah Segar</h3>
+                <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
+                  <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
+                  <span>Ambil: <strong class="text-on-surface">19:00 - 21:00 WIB</strong></span>
+                </div>
+              </div>
+              <div class="space-y-4 pt-4 border-t border-surface-container">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-2xl font-extrabold text-primary">Rp 45.000</span>
+                  <span class="text-base text-outline line-through">Rp 150.000</span>
+                </div>
+                <button
+                  type="button"
+                  data-item="Paket Sayur & Buah Segar (Kemang Fresh Mart)"
+                  class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
+                >
+                  Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="cara-kerja" class="w-full bg-surface-container py-20 lg:py-24">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-on-surface">Cara Kerja</h2>
+            <p class="text-lg text-on-surface-variant mt-3">
+              Tiga langkah mudah untuk menikmati makanan hemat sekaligus menjaga lingkungan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 lg:p-10 rounded-3xl bg-surface-container-lowest shadow-sm space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center text-2xl font-extrabold">
+                1
+              </div>
+              <h3 class="text-2xl font-bold text-on-surface">1. Pilih Makanan</h3>
+              <p class="text-lg text-on-surface-variant leading-relaxed">
+                Cari paket makanan surplus dari restoran atau toko roti terdekat di sekitar Anda.
+              </p>
+            </div>
+
+            <div class="p-8 lg:p-10 rounded-3xl bg-surface-container-lowest shadow-sm space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-secondary-fixed text-secondary flex items-center justify-center text-2xl font-extrabold">
+                2
+              </div>
+              <h3 class="text-2xl font-bold text-on-surface">2. Bayar Online</h3>
+              <p class="text-lg text-on-surface-variant leading-relaxed">
+                Pesan dan bayar langsung melalui aplikasi dengan QRIS, dompet digital, atau transfer bank.
+              </p>
+            </div>
+
+            <div class="p-8 lg:p-10 rounded-3xl bg-surface-container-lowest shadow-sm space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center text-2xl font-extrabold">
+                3
+              </div>
+              <h3 class="text-2xl font-bold text-on-surface">3. Ambil di Toko</h3>
+              <p class="text-lg text-on-surface-variant leading-relaxed">
+                Datang sesuai jam pengambilan, tunjukkan bukti pesanan, dan bawa pulang makanan Anda.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 2: JELAJAH SURPLUS                                             -->
+    <!-- ------------------------------------------------------------------- -->
+    <div id="page-jelajah-surplus" class="spa-page hidden">
+      <!-- Header & Category Filters -->
+      <section class="w-full bg-surface-container-low py-14 lg:py-16">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div class="space-y-3 max-w-2xl">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-primary-fixed text-primary font-bold text-sm">
+                Siap Diambil Hari Ini
+              </span>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface">
+                Jelajah Makanan Surplus
+              </h1>
+              <p class="text-lg text-on-surface-variant">
+                Temukan makanan segar berkualitas dari mitra terdekat dengan harga hemat hingga 70%.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-surface-container-lowest shadow-sm">
+              <span class="material-symbols-outlined text-2xl text-secondary">location_on</span>
+              <div>
+                <div class="text-xs font-bold text-outline uppercase">Lokasi Anda</div>
+                <div class="text-base font-bold text-on-surface">Jakarta Selatan (Radius 5 km)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div id="surplus-filters" class="mt-10 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-category="semua"
+              class="filter-btn px-6 py-3 rounded-xl bg-primary-container text-on-primary font-bold text-base transition-all"
+            >
+              Semua
+            </button>
+            <button
+              type="button"
+              data-category="roti"
+              class="filter-btn px-6 py-3 rounded-xl bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-bold text-base transition-all"
+            >
+              Roti & Kue
+            </button>
+            <button
+              type="button"
+              data-category="makanan-berat"
+              class="filter-btn px-6 py-3 rounded-xl bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-bold text-base transition-all"
+            >
+              Makanan Berat
+            </button>
+            <button
+              type="button"
+              data-category="buah-sayur"
+              class="filter-btn px-6 py-3 rounded-xl bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-bold text-base transition-all"
+            >
+              Buah & Sayur
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Surplus Catalog Grid -->
+      <section class="w-full max-w-[1440px] mx-auto px-6 lg:px-12 py-14 lg:py-20">
+        <div id="surplus-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Item 1 -->
+          <article
+            data-category="roti"
+            class="surplus-card flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-container">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5R0Hyj1kIZU5BGrGWS2JTHVM99PUuiBo6Fl-uiv2U-PgH_jo267ufb7UppiuXU39BNDhqxnWFsH4-Eui5OjvEdpqG0YcphRDCZ1uq6F4Z8JJWuEBUXGlRueG-KFFncM3nWsnj4T19Mwk9EVrxFomxcJoZ5BPNFlCL8YPdudBCQSCXqI66lfvsaGe50y2y5zyMXTpdydGjOGl9ywNCa2qR3hk2OPOjInff00b7PBfQnQWrYD6C2gA6jQ"
+                alt="Paket Roti & Croissant Segar"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
+                Diskon 68%
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="text-base font-bold text-primary">Bonjour Bakery • Senopati</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Roti & Croissant Segar</h3>
+                <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
+                  <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
+                  <span>Ambil: <strong class="text-on-surface">20:30 - 21:30 WIB</strong></span>
+                </div>
+              </div>
+              <div class="space-y-4 pt-4 border-t border-surface-container">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-2xl font-extrabold text-primary">Rp 39.000</span>
+                  <span class="text-base text-outline line-through">Rp 120.000</span>
+                </div>
+                <button
+                  type="button"
+                  data-item="Paket Roti & Croissant Segar (Bonjour Bakery)"
+                  class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
+                >
+                  Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article
+            data-category="makanan-berat"
+            class="surplus-card flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-container">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaLLi3cK_qyFdYH5Tcq5uop2XLVwFZe27RUEUbC2SvAYe7E0PXn6yLLXtTmA8ZrdAzgtXOlNqPMfj2rRoYWjJHHLciYKzMWi9kg7cp2fJYhBKs1GoFtu4ajFFHLctFxWg6coxkV3dsYOit5iJEvNLhLyjNKu9VUtbtTc7rvjrITuTdZmDwp9p_YfPbQmzsesRcDzBXPZ4D45VbgHAR6gpdjkP220G-GaxM6FOO_tmt0zH3OAWsXERy2A"
+                alt="Paket Bento & Donburi Malam"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
+                Diskon 63%
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="text-base font-bold text-primary">Tokyo Kitchen • SCBD</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Bento & Donburi Malam</h3>
+                <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
+                  <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
+                  <span>Ambil: <strong class="text-on-surface">21:00 - 22:00 WIB</strong></span>
+                </div>
+              </div>
+              <div class="space-y-4 pt-4 border-t border-surface-container">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-2xl font-extrabold text-primary">Rp 35.000</span>
+                  <span class="text-base text-outline line-through">Rp 95.000</span>
+                </div>
+                <button
+                  type="button"
+                  data-item="Paket Bento & Donburi Malam (Tokyo Kitchen)"
+                  class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
+                >
+                  Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article
+            data-category="buah-sayur"
+            class="surplus-card flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-container">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZrydDtQwt3JytOgthBAudKOTu75CFpzklbMuU7toHhUlgMTdQj2UyWZ2LrY3dZZAwXpNlNGiZpKe0P_LI7BoZnJVg2N5T4xVxbaPAnTaPU34BmtMTtDo1s-aFIIWzmM_bHw9B2ua_bk8SVxkSc8uV1-83urWYKffv5bM3WWRcx3CJi1XyvToLo0fBX-gKr05FHTaEfZeVnhAhBxR1Gyu9jUqMRoMp31cXhZidL9qeeQq6YFVRZDX6Qw"
+                alt="Paket Sayur & Buah Segar"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
+                Diskon 70%
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="text-base font-bold text-primary">Kemang Fresh Mart</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Sayur & Buah Segar</h3>
+                <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
+                  <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
+                  <span>Ambil: <strong class="text-on-surface">19:00 - 21:00 WIB</strong></span>
+                </div>
+              </div>
+              <div class="space-y-4 pt-4 border-t border-surface-container">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-2xl font-extrabold text-primary">Rp 45.000</span>
+                  <span class="text-base text-outline line-through">Rp 150.000</span>
+                </div>
+                <button
+                  type="button"
+                  data-item="Paket Sayur & Buah Segar (Kemang Fresh Mart)"
+                  class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
+                >
+                  Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article
+            data-category="roti"
+            class="surplus-card flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-container">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5R0Hyj1kIZU5BGrGWS2JTHVM99PUuiBo6Fl-uiv2U-PgH_jo267ufb7UppiuXU39BNDhqxnWFsH4-Eui5OjvEdpqG0YcphRDCZ1uq6F4Z8JJWuEBUXGlRueG-KFFncM3nWsnj4T19Mwk9EVrxFomxcJoZ5BPNFlCL8YPdudBCQSCXqI66lfvsaGe50y2y5zyMXTpdydGjOGl9ywNCa2qR3hk2OPOjInff00b7PBfQnQWrYD6C2gA6jQ"
+                alt="Paket Pastry & Kue Sore"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
+                Diskon 65%
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="text-base font-bold text-primary">Kopi & Roti Nusantara • Blok M</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Pastry & Kue Sore</h3>
+                <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
+                  <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
+                  <span>Ambil: <strong class="text-on-surface">18:30 - 20:00 WIB</strong></span>
+                </div>
+              </div>
+              <div class="space-y-4 pt-4 border-t border-surface-container">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-2xl font-extrabold text-primary">Rp 28.000</span>
+                  <span class="text-base text-outline line-through">Rp 80.000</span>
+                </div>
+                <button
+                  type="button"
+                  data-item="Paket Pastry & Kue Sore (Kopi & Roti Nusantara)"
+                  class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
+                >
+                  Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 5 -->
+          <article
+            data-category="makanan-berat"
+            class="surplus-card flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-container">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa1lgj3Kh_df4jAhfNgn6JHIy1_ZGWBiZzZMtDBCBDtk1MVP8-XkD270G_ZAx-10fezvgqDLM2zX4Kr4sPzBvv0tz5TEgJRgky-KCxTWxmUwVs3zS0wNNn5_S-6sHRHyZsXuyqGOxcoEDtMCk8awcJxR0Nl08DxCYVj8tfnA-WkIAiG1JXddiILZ3orsURJH849LFn7IWu-v_wwYqx7vGjHrz3a3uiP9HLc2ha96sYDXE53gd-oSun6A"
+                alt="Paket Nasi Lauk Rumahan"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
+                Diskon 60%
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="text-base font-bold text-primary">Dapur Ibu • Tebet</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Nasi & Lauk Rumahan</h3>
+                <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
+                  <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
+                  <span>Ambil: <strong class="text-on-surface">20:00 - 21:00 WIB</strong></span>
+                </div>
+              </div>
+              <div class="space-y-4 pt-4 border-t border-surface-container">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-2xl font-extrabold text-primary">Rp 24.000</span>
+                  <span class="text-base text-outline line-through">Rp 60.000</span>
+                </div>
+                <button
+                  type="button"
+                  data-item="Paket Nasi & Lauk Rumahan (Dapur Ibu)"
+                  class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
+                >
+                  Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 6 -->
+          <article
+            data-category="buah-sayur"
+            class="surplus-card flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-container">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZrydDtQwt3JytOgthBAudKOTu75CFpzklbMuU7toHhUlgMTdQj2UyWZ2LrY3dZZAwXpNlNGiZpKe0P_LI7BoZnJVg2N5T4xVxbaPAnTaPU34BmtMTtDo1s-aFIIWzmM_bHw9B2ua_bk8SVxkSc8uV1-83urWYKffv5bM3WWRcx3CJi1XyvToLo0fBX-gKr05FHTaEfZeVnhAhBxR1Gyu9jUqMRoMp31cXhZidL9qeeQq6YFVRZDX6Qw"
+                alt="Paket Buah Potong & Salad"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
+                Diskon 66%
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="text-base font-bold text-primary">Segar Jaya Market • Pondok Indah</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Buah Tropis & Sayur</h3>
+                <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
+                  <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
+                  <span>Ambil: <strong class="text-on-surface">19:30 - 21:00 WIB</strong></span>
+                </div>
+              </div>
+              <div class="space-y-4 pt-4 border-t border-surface-container">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-2xl font-extrabold text-primary">Rp 34.000</span>
+                  <span class="text-base text-outline line-through">Rp 100.000</span>
+                </div>
+                <button
+                  type="button"
+                  data-item="Paket Buah Tropis & Sayur (Segar Jaya Market)"
+                  class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
+                >
+                  Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 3: MITRA F&B                                                   -->
+    <!-- ------------------------------------------------------------------- -->
+    <div id="page-mitra-fnb" class="spa-page hidden">
+      <!-- Hero Mitra F&B -->
+      <section class="w-full bg-surface-container-low py-20 lg:py-24">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-primary-fixed text-primary font-bold text-sm">
+              Untuk Restoran, Kafe & Toko Roti
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-on-surface leading-tight">
+              Ubah Makanan Berlebih Jadi <span class="text-primary">Pendapatan</span>
+            </h1>
+            <p class="text-xl text-on-surface-variant leading-relaxed max-w-2xl">
+              Jangan buang makanan layak jual di akhir hari. Bergabunglah dengan 680+ mitra RESQFOOD untuk mengurangi kerugian dan menjangkau pelanggan baru.
+            </p>
+            <div class="pt-2">
+              <a
+                href="#form-mitra"
+                class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg shadow-[0_4px_14px_0_rgba(232,89,12,0.35)] hover:bg-secondary transition-all"
+              >
+                <span>Daftar Sekarang</span>
+                <span class="material-symbols-outlined">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-lg space-y-6">
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-3xl">trending_up</span>
+                </div>
+                <div>
+                  <div class="text-3xl font-extrabold text-primary">+Rp 4,5 Juta</div>
+                  <div class="text-base text-on-surface-variant font-medium">Rata-rata tambahan omzet/bulan</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-secondary-fixed text-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-3xl">group_add</span>
+                </div>
+                <div>
+                  <div class="text-3xl font-extrabold text-secondary">85%</div>
+                  <div class="text-base text-on-surface-variant font-medium">Pelanggan kembali membeli menu reguler</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partner Benefits -->
+      <section class="w-full max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <h2 class="text-3xl lg:text-4xl font-extrabold text-on-surface">Keuntungan Bergabung</h2>
+          <p class="text-lg text-on-surface-variant mt-3">
+            Solusi praktis untuk bisnis kuliner yang lebih untung dan berkelanjutan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-3xl">payments</span>
+            </div>
+            <h3 class="text-2xl font-bold text-on-surface">Pulihkan Biaya Produksi</h3>
+            <p class="text-lg text-on-surface-variant leading-relaxed">
+              Ubah makanan yang tidak terjual menjadi pemasukan tambahan daripada terbuang percuma.
+            </p>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-secondary-fixed text-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-3xl">storefront</span>
+            </div>
+            <h3 class="text-2xl font-bold text-on-surface">Pelanggan Baru</h3>
+            <p class="text-lg text-on-surface-variant leading-relaxed">
+              Kenalkan kualitas makanan Anda kepada ribuan pengguna aktif di sekitar lokasi toko.
+            </p>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-3xl">eco</span>
+            </div>
+            <h3 class="text-2xl font-bold text-on-surface">Citra Bisnis Ramah Lingkungan</h3>
+            <p class="text-lg text-on-surface-variant leading-relaxed">
+              Tunjukkan komitmen usaha Anda dalam mengurangi sampah makanan di Indonesia.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Onboarding Steps -->
+      <section class="w-full bg-surface-container py-16 lg:py-20">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-on-surface">3 Langkah Mudah Memulai</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center text-xl font-extrabold">
+                1
+              </div>
+              <h3 class="text-xl font-bold text-on-surface">Daftar Usaha Anda</h3>
+              <p class="text-base text-on-surface-variant">
+                Isi formulir singkat di bawah ini. Tim kami akan memverifikasi dalam 1x24 jam.
+              </p>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center text-xl font-extrabold">
+                2
+              </div>
+              <h3 class="text-xl font-bold text-on-surface">Unggah Paket Surplus</h3>
+              <p class="text-base text-on-surface-variant">
+                Tentukan jumlah paket, harga diskon, dan jam pengambilan sebelum toko tutup.
+              </p>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center text-xl font-extrabold">
+                3
+              </div>
+              <h3 class="text-xl font-bold text-on-surface">Serahkan ke Pembeli</h3>
+              <p class="text-base text-on-surface-variant">
+                Pembeli datang mengambil langsung di toko. Dana dicairkan otomatis setiap minggu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partner Registration Form -->
+      <section id="form-mitra" class="w-full max-w-3xl mx-auto px-6 py-16 lg:py-20">
+        <div class="p-8 lg:p-12 rounded-3xl bg-surface-container-lowest shadow-lg space-y-8">
+          <div class="space-y-2 text-center">
+            <h2 class="text-3xl font-extrabold text-on-surface">Formulir Pendaftaran Mitra</h2>
+            <p class="text-lg text-on-surface-variant">
+              Lengkapi data usaha Anda untuk mulai bergabung dengan RESQFOOD.
+            </p>
+          </div>
+
+          <form id="mitra-form" class="space-y-6">
+            <div>
+              <label for="mitra-nama" class="block text-base font-bold text-on-surface mb-2">
+                Nama Restoran / Toko Roti
+              </label>
+              <input
+                id="mitra-nama"
+                type="text"
+                required
+                placeholder="Contoh: Toko Roti Harapan"
+                class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="mitra-kategori" class="block text-base font-bold text-on-surface mb-2">
+                  Kategori Usaha
+                </label>
+                <select
+                  id="mitra-kategori"
+                  class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+                >
+                  <option>Restoran / Rumah Makan</option>
+                  <option>Toko Roti & Kue (Bakery)</option>
+                  <option>Kafe / Kedai Kopi</option>
+                  <option>Supermarket / Toko Buah</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="mitra-kota" class="block text-base font-bold text-on-surface mb-2">
+                  Kota / Area
+                </label>
+                <input
+                  id="mitra-kota"
+                  type="text"
+                  required
+                  placeholder="Contoh: Jakarta Selatan"
+                  class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="mitra-wa" class="block text-base font-bold text-on-surface mb-2">
+                Nomor WhatsApp Penanggung Jawab
+              </label>
+              <input
+                id="mitra-wa"
+                type="tel"
+                required
+                placeholder="Contoh: 081234567890"
+                class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-4 rounded-xl bg-primary-container text-on-primary font-bold text-lg hover:bg-primary transition-colors shadow-md"
+            >
+              Kirim Pendaftaran Mitra
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 4: DONASI KOMUNITAS (DEFAULT)                                  -->
+    <!-- ------------------------------------------------------------------- -->
+    <div id="page-donasi-komunitas" class="spa-page">
+      <!-- Hero Donasi Komunitas -->
+      <section class="w-full bg-surface-container-low py-20 lg:py-24">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-secondary-fixed text-secondary font-bold text-sm">
+              Program Sosial RESQFOOD
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-on-surface leading-tight">
+              Berbagi Makanan Layak untuk <span class="text-secondary-container">Sesama</span>
+            </h1>
+            <p class="text-xl text-on-surface-variant leading-relaxed max-w-2xl">
+              Salurkan kebaikan Anda untuk membantu panti asuhan, lansia, dan keluarga prasejahtera mendapatkan makanan bergizi setiap hari.
+            </p>
+            <div class="pt-2">
+              <a
+                href="#form-relawan"
+                class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg shadow-[0_4px_14px_0_rgba(232,89,12,0.35)] hover:bg-secondary transition-all"
+              >
+                <span>Daftar Jadi Relawan</span>
+                <span class="material-symbols-outlined">volunteer_activism</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-xl bg-surface-container-highest">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZrydDtQwt3JytOgthBAudKOTu75CFpzklbMuU7toHhUlgMTdQj2UyWZ2LrY3dZZAwXpNlNGiZpKe0P_LI7BoZnJVg2N5T4xVxbaPAnTaPU34BmtMTtDo1s-aFIIWzmM_bHw9B2ua_bk8SVxkSc8uV1-83urWYKffv5bM3WWRcx3CJi1XyvToLo0fBX-gKr05FHTaEfZeVnhAhBxR1Gyu9jUqMRoMp31cXhZidL9qeeQq6YFVRZDX6Qw"
+                alt="Berbagi makanan layak untuk sesama"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transparency Metrics -->
+      <section class="w-full bg-surface py-16">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm text-center space-y-2">
+              <div class="text-4xl lg:text-5xl font-extrabold text-primary">48.200+</div>
+              <div class="text-lg font-semibold text-on-surface-variant">Porsi Makanan Tersalurkan</div>
+            </div>
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm text-center space-y-2">
+              <div class="text-4xl lg:text-5xl font-extrabold text-secondary">32 Komunitas</div>
+              <div class="text-lg font-semibold text-on-surface-variant">Panti & Yayasan Terbantu</div>
+            </div>
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm text-center space-y-2">
+              <div class="text-4xl lg:text-5xl font-extrabold text-primary-container">100%</div>
+              <div class="text-lg font-semibold text-on-surface-variant">Transparansi Penyaluran</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Donation Programs -->
+      <section class="w-full max-w-[1440px] mx-auto px-6 lg:px-12 py-12 lg:py-16">
+        <div class="mb-12">
+          <h2 class="text-3xl lg:text-4xl font-extrabold text-on-surface">Program Donasi Aktif</h2>
+          <p class="text-lg text-on-surface-variant mt-2">Pilih program yang ingin Anda dukung hari ini.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Program 1 -->
+          <article class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-primary-fixed text-primary text-sm font-bold">
+                Jakarta Selatan
+              </span>
+              <h3 class="text-2xl font-bold text-on-surface">Makan Malam Panti Asuhan</h3>
+              <p class="text-base text-on-surface-variant">
+                Menyediakan 500 paket makanan bergizi untuk 3 panti asuhan di area Kebayoran.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between text-sm font-bold">
+                <span class="text-primary">Terkumpul: 380 / 500 Porsi</span>
+                <span class="text-secondary">76%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-primary-container rounded-full" style="width: 76%"></div>
+              </div>
+              <button
+                type="button"
+                data-program="Makan Malam Panti Asuhan"
+                class="donate-btn w-full py-3.5 rounded-xl bg-secondary-container text-on-primary font-bold text-base hover:bg-secondary transition-colors"
+              >
+                Donasi Sekarang
+              </button>
+            </div>
+          </article>
+
+          <!-- Program 2 -->
+          <article class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-primary-fixed text-primary text-sm font-bold">
+                Jakarta Timur
+              </span>
+              <h3 class="text-2xl font-bold text-on-surface">Paket Sembako & Buah Lansia</h3>
+              <p class="text-base text-on-surface-variant">
+                Distribusi buah segar dan roti lembut untuk warga lansia kurang mampu.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between text-sm font-bold">
+                <span class="text-primary">Terkumpul: 210 / 300 Paket</span>
+                <span class="text-secondary">70%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-primary-container rounded-full" style="width: 70%"></div>
+              </div>
+              <button
+                type="button"
+                data-program="Paket Sembako & Buah Lansia"
+                class="donate-btn w-full py-3.5 rounded-xl bg-secondary-container text-on-primary font-bold text-base hover:bg-secondary transition-colors"
+              >
+                Donasi Sekarang
+              </button>
+            </div>
+          </article>
+
+          <!-- Program 3 -->
+          <article class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-primary-fixed text-primary text-sm font-bold">
+                Depok & Sekitarnya
+              </span>
+              <h3 class="text-2xl font-bold text-on-surface">Sarapan Sehat Pekerja Harian</h3>
+              <p class="text-base text-on-surface-variant">
+                Berbagi roti dan minuman hangat setiap pagi untuk pekerja kebersihan dan ojek.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between text-sm font-bold">
+                <span class="text-primary">Terkumpul: 450 / 500 Porsi</span>
+                <span class="text-secondary">90%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-primary-container rounded-full" style="width: 90%"></div>
+              </div>
+              <button
+                type="button"
+                data-program="Sarapan Sehat Pekerja Harian"
+                class="donate-btn w-full py-3.5 rounded-xl bg-secondary-container text-on-primary font-bold text-base hover:bg-secondary transition-colors"
+              >
+                Donasi Sekarang
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Food Quality Guarantees -->
+      <section class="w-full bg-surface-container py-16">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-3xl font-extrabold text-on-surface">Jaminan Kualitas Makanan Donasi</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm space-y-3">
+              <span class="material-symbols-outlined text-4xl text-primary">verified</span>
+              <h3 class="text-xl font-bold text-on-surface">Layak Konsumsi & Segar</h3>
+              <p class="text-base text-on-surface-variant">
+                Semua makanan diperiksa tanggal dan kondisinya sebelum disalurkan.
+              </p>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm space-y-3">
+              <span class="material-symbols-outlined text-4xl text-secondary">clean_hands</span>
+              <h3 class="text-xl font-bold text-on-surface">Kemasan Higienis</h3>
+              <p class="text-base text-on-surface-variant">
+                Dikemas ulang dengan wadah bersih dan tertutup rapat oleh mitra.
+              </p>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm space-y-3">
+              <span class="material-symbols-outlined text-4xl text-primary">local_shipping</span>
+              <h3 class="text-xl font-bold text-on-surface">Distribusi Tepat Waktu</h3>
+              <p class="text-base text-on-surface-variant">
+                Diantar langsung oleh relawan terverifikasi pada hari yang sama.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Donor Registration Form -->
+      <section id="form-relawan" class="w-full max-w-3xl mx-auto px-6 py-16 lg:py-20">
+        <div class="p-8 lg:p-12 rounded-3xl bg-surface-container-lowest shadow-lg space-y-8">
+          <div class="space-y-2 text-center">
+            <h2 class="text-3xl font-extrabold text-on-surface">Formulir Daftar Jadi Donatur</h2>
+            <p class="text-lg text-on-surface-variant">
+              Salurkan donasi makanan atau dana secara rutin untuk membantu komunitas yang membutuhkan.
+            </p>
+          </div>
+
+          <form id="relawan-form" class="space-y-6">
+            <div>
+              <label for="relawan-nama" class="block text-base font-bold text-on-surface mb-2">
+                Nama Lengkap
+              </label>
+              <input
+                id="relawan-nama"
+                type="text"
+                required
+                placeholder="Contoh: Budi Santoso"
+                class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="relawan-area" class="block text-base font-bold text-on-surface mb-2">
+                  Area Domisili
+                </label>
+                <input
+                  id="relawan-area"
+                  type="text"
+                  required
+                  placeholder="Contoh: Tebet, Jakarta Selatan"
+                  class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label for="relawan-wa" class="block text-base font-bold text-on-surface mb-2">
+                  Nomor WhatsApp
+                </label>
+                <input
+                  id="relawan-wa"
+                  type="tel"
+                  required
+                  placeholder="Contoh: 081234567890"
+                  class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-4 rounded-xl bg-primary-container text-on-primary font-bold text-lg hover:bg-primary transition-colors shadow-md"
+            >
+              Daftar Sebagai Donatur
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast-notif"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-2xl bg-inverse-surface text-inverse-on-surface px-6 py-4 shadow-2xl items-center gap-3"
+  >
+    <span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+    <span id="toast-message" class="text-base font-semibold">Berhasil!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="w-full bg-surface-container-lowest py-12 border-t border-surface-container">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img
+          src="https://lh3.googleusercontent.com/aida/AEtjO1UgCqEcxdUgMU4OFqwZSVRDRSPB__g_BGnVZdBYsepn-uMxAGLCzAZTGMsssItAqDCBJjmuNLTgyXf6fS6DvhPFmScHVfDWMlgkLS5E6TCsGHQcoyb-9-SpQHsr0gDiibi_XBWyFGRumFJm6aOxLpMYVcHTL7Xzzki67h2O_s2h-T84SbuUCwoqduZndxQYAUlQAQDqgmj-S3lhnFHYWnCAeMCO7g6lNbR4Y5_uZsY7FopI2WsiVSK_gYTz"
+          alt="RESQFOOD Brand Logo"
+          class="h-7 w-auto object-contain"
+        />
+        <span class="text-xl font-extrabold text-primary">RESQFOOD</span>
+      </div>
+
+      <nav aria-label="Navigasi Footer" class="flex flex-wrap items-center justify-center gap-8 text-base font-medium text-on-surface-variant">
+        <a href="#beranda" data-nav="beranda" class="hover:text-primary transition-colors">Beranda</a>
+        <a href="#jelajah-surplus" data-nav="jelajah-surplus" class="hover:text-primary transition-colors">Jelajah Surplus</a>
+        <a href="#mitra-fnb" data-nav="mitra-fnb" class="hover:text-primary transition-colors">Mitra F&B</a>
+        <a href="#donasi-komunitas" data-nav="donasi-komunitas" class="hover:text-primary transition-colors">Donasi Komunitas</a>
+      </nav>
+
+      <p class="text-base text-on-surface-variant">© 2025 RESQFOOD Indonesia.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const VALID_PAGES = ['beranda', 'jelajah-surplus', 'mitra-fnb', 'donasi-komunitas'];
+
+      const DOM = {
+        pages: document.querySelectorAll('.spa-page'),
+        navLinks: document.querySelectorAll('.nav-link'),
+        toast: document.getElementById('toast-notif'),
+        toastMsg: document.getElementById('toast-message'),
+        filterBtns: document.querySelectorAll('.filter-btn'),
+        surplusCards: document.querySelectorAll('.surplus-card'),
+        mitraForm: document.getElementById('mitra-form'),
+        donorForm: document.getElementById('relawan-form'),
+      };
+
+      let toastTimer = null;
+
+      /**
+       * Menampilkan notifikasi toast sementara di pojok kanan bawah.
+       */
+      function showToast(message) {
+        DOM.toastMsg.textContent = message;
+        DOM.toast.classList.remove('hidden');
+        DOM.toast.classList.add('flex');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          DOM.toast.classList.add('hidden');
+          DOM.toast.classList.remove('flex');
+        }, 3500);
+      }
+
+      /**
+       * Berpindah antar halaman SPA dan memperbarui status aktif navigasi.
+       */
+      function switchPage(targetId, updateHash = true) {
+        if (!VALID_PAGES.includes(targetId)) return;
+
+        DOM.pages.forEach((page) => {
+          page.classList.toggle('hidden', page.id !== `page-${targetId}`);
+        });
+
+        DOM.navLinks.forEach((link) => {
+          const isActive = link.dataset.nav === targetId;
+          link.classList.toggle('bg-primary-container', isActive);
+          link.classList.toggle('text-on-primary-container', isActive);
+          link.classList.toggle('text-on-surface-variant', !isActive);
+          link.classList.toggle('hover:text-on-surface', !isActive);
+          link.classList.toggle('hover:bg-surface-container-low', !isActive);
+
+          if (isActive) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        if (updateHash) {
+          history.pushState(null, '', `#${targetId}`);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /**
+       * Inisialisasi navigasi SPA dan sinkronisasi URL hash.
+       */
+      function initNavigation() {
+        document.addEventListener('click', (event) => {
+          const navTrigger = event.target.closest('[data-nav]');
+          if (!navTrigger) return;
+
+          const target = navTrigger.dataset.nav;
+          if (target) {
+            event.preventDefault();
+            switchPage(target);
+          }
+        });
+
+        window.addEventListener('popstate', () => {
+          const currentHash = window.location.hash.replace('#', '');
+          if (VALID_PAGES.includes(currentHash)) {
+            switchPage(currentHash, false);
+          }
+        });
+
+        const initialHash = window.location.hash.replace('#', '');
+        if (VALID_PAGES.includes(initialHash)) {
+          switchPage(initialHash, false);
+        }
+      }
+
+      /**
+       * Inisialisasi filter kategori pada halaman Jelajah Surplus.
+       */
+      function initCategoryFilter() {
+        DOM.filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const selectedCategory = btn.dataset.category;
+
+            DOM.filterBtns.forEach((b) => {
+              const isSelected = b === btn;
+              b.classList.toggle('bg-primary-container', isSelected);
+              b.classList.toggle('text-on-primary', isSelected);
+              b.classList.toggle('bg-surface-container-lowest', !isSelected);
+              b.classList.toggle('text-on-surface-variant', !isSelected);
+            });
+
+            DOM.surplusCards.forEach((card) => {
+              const isMatch =
+                selectedCategory === 'semua' || card.dataset.category === selectedCategory;
+              card.classList.toggle('hidden', !isMatch);
+            });
+          });
+        });
+      }
+
+      /**
+       * Inisialisasi aksi tombol pemesanan dan donasi menggunakan event delegation.
+       */
+      function initActionHandlers() {
+        document.addEventListener('click', (event) => {
+          const orderBtn = event.target.closest('.order-btn');
+          if (orderBtn) {
+            showToast(`Pesanan dipilih: ${orderBtn.dataset.item}`);
+            return;
+          }
+
+          const donateBtn = event.target.closest('.donate-btn');
+          if (donateBtn) {
+            showToast(`Terima kasih! Anda memilih donasi: ${donateBtn.dataset.program}`);
+          }
+        });
+      }
+
+      /**
+       * Inisialisasi submit handler untuk formulir Mitra dan Donatur.
+       */
+      function initForms() {
+        if (DOM.mitraForm) {
+          DOM.mitraForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            showToast('Pendaftaran Mitra berhasil dikirim! Tim kami akan segera menghubungi Anda.');
+            DOM.mitraForm.reset();
+          });
+        }
+
+        if (DOM.donorForm) {
+          DOM.donorForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            showToast('Terima kasih telah mendaftar sebagai Donatur RESQFOOD!');
+            DOM.donorForm.reset();
+          });
+        }
+      }
+
+      // Jalankan seluruh modul aplikasi
+      initNavigation();
+      initCategoryFilter();
+      initActionHandlers();
+      initForms();
+    });
+  </script>
+</body>
+</html>
