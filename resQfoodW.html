@@ -18,6 +18,10 @@
     rel="stylesheet"
   />
 
+  <!-- Leaflet (peta interaktif) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
   <!-- Base Styles -->
   <style>
     @layer base {
@@ -43,6 +47,26 @@
     ::-webkit-scrollbar {
       display: none;
     }
+
+    /* Animasi modal / floating card */
+    .modal-overlay:not(.hidden) { animation: fadeIn .2s ease-out; }
+    .modal-overlay:not(.hidden) .modal-card { animation: popIn .25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(16px) scale(.96) }
+      to { opacity: 1; transform: none }
+    }
+
+    /* Pemilih lokasi */
+    .loc-pin {
+      font-family: 'Material Symbols Outlined';
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'opsz' 48;
+      font-size: 44px;
+      line-height: 1;
+      color: #fc671e;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,.35));
+    }
+    .leaflet-container { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 
   <!-- Tailwind CSS & Theme Configuration -->
@@ -170,9 +194,9 @@
       <div class="flex items-center gap-6">
         <a href="#beranda" data-nav="beranda" class="flex items-center gap-3 cursor-pointer">
           <img
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEmYfreoz0j2loZKNqh0jDS_ihgAHVRZ8xAjZOIRDmz37ShBtgNOJgshLLUz0bsRBfSLswKlEYktnRy4zf3sn1MwrzH8djNumPiB_hciGF3QoFqus-pA1HzhQFG8MrgJUo-wl3l4ZwNxuY1_xysYuNmjU77ugbbMcQFyAEWf6UZMfoDLoUDWU3o_MikU4607a04llxIosTjKt8aM8BO5g1j_bctCz8BGg1C0k1j1Mv9zWoLVjVnGUxjA"
+            src="logo resqfood.jpeg"
             alt="RESQFOOD Brand Logo"
-            class="h-10 w-auto object-contain"
+            class="h-14 w-14 rounded-full object-cover ring-2 ring-primary-fixed shadow-sm"
           />
           <span class="font-headline-sm text-headline-sm text-primary tracking-tight font-extrabold">
             RESQFOOD
@@ -181,10 +205,11 @@
 
         <button
           type="button"
+          data-modal-open="modal-lokasi"
           class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-label-md font-label-md"
         >
           <span class="material-symbols-outlined text-base text-secondary">location_on</span>
-          <span>Jakarta Selatan (5 km)</span>
+          <span data-loc-label class="max-w-[220px] truncate">Surabaya (5 km)</span>
           <span class="material-symbols-outlined text-sm text-outline">expand_more</span>
         </button>
       </div>
@@ -246,6 +271,14 @@
       aria-label="Navigasi Mobile"
       class="lg:hidden border-t border-surface-container bg-surface/95 px-4 py-2 flex items-center gap-2 overflow-x-auto"
     >
+      <button
+        type="button"
+        data-modal-open="modal-lokasi"
+        class="whitespace-nowrap flex items-center gap-1 px-3 py-1.5 text-sm font-semibold rounded-full bg-surface-container-low text-on-surface-variant"
+      >
+        <span class="material-symbols-outlined text-base text-secondary">location_on</span>
+        <span data-loc-label class="max-w-[140px] truncate">Surabaya (5 km)</span>
+      </button>
       <a
         href="#beranda"
         data-nav="beranda"
@@ -371,7 +404,7 @@
           <article class="flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
             <div class="relative w-full aspect-[16/10] bg-surface-container">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5R0Hyj1kIZU5BGrGWS2JTHVM99PUuiBo6Fl-uiv2U-PgH_jo267ufb7UppiuXU39BNDhqxnWFsH4-Eui5OjvEdpqG0YcphRDCZ1uq6F4Z8JJWuEBUXGlRueG-KFFncM3nWsnj4T19Mwk9EVrxFomxcJoZ5BPNFlCL8YPdudBCQSCXqI66lfvsaGe50y2y5zyMXTpdydGjOGl9ywNCa2qR3hk2OPOjInff00b7PBfQnQWrYD6C2gA6jQ"
+                src="gambar roti.png"
                 alt="Artisan Sourdough & Croissant Mystery Bag"
                 class="w-full h-full object-cover"
               />
@@ -381,8 +414,8 @@
             </div>
             <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div class="space-y-2">
-                <div class="text-base font-bold text-primary">Bonjour Bakery • Senopati</div>
-                <h3 class="text-xl font-bold text-on-surface">Paket Roti & Croissant Segar</h3>
+                <div class="text-base font-bold text-primary">Zaitun Bakery • Surabaya</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Roti & Croissant</h3>
                 <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
                   <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
                   <span>Ambil: <strong class="text-on-surface">20:30 - 21:30 WIB</strong></span>
@@ -395,7 +428,7 @@
                 </div>
                 <button
                   type="button"
-                  data-item="Paket Roti & Croissant Segar (Bonjour Bakery)"
+                  data-item="Paket Roti & Croissant (Zaitun Bakery)"
                   class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
                 >
                   Pesan Sekarang
@@ -408,8 +441,8 @@
           <article class="flex flex-col rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
             <div class="relative w-full aspect-[16/10] bg-surface-container">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaLLi3cK_qyFdYH5Tcq5uop2XLVwFZe27RUEUbC2SvAYe7E0PXn6yLLXtTmA8ZrdAzgtXOlNqPMfj2rRoYWjJHHLciYKzMWi9kg7cp2fJYhBKs1GoFtu4ajFFHLctFxWg6coxkV3dsYOit5iJEvNLhLyjNKu9VUtbtTc7rvjrITuTdZmDwp9p_YfPbQmzsesRcDzBXPZ4D45VbgHAR6gpdjkP220G-GaxM6FOO_tmt0zH3OAWsXERy2A"
-                alt="Premium Japanese Bento & Donburi Set"
+                src="gambar nasi.png"
+                alt="Nasi Ayam Musekh"
                 class="w-full h-full object-cover"
               />
               <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
@@ -418,8 +451,8 @@
             </div>
             <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div class="space-y-2">
-                <div class="text-base font-bold text-primary">Tokyo Kitchen • SCBD</div>
-                <h3 class="text-xl font-bold text-on-surface">Paket Bento & Donburi Malam</h3>
+                <div class="text-base font-bold text-primary">Nasi Mandhi BosGiL Pagesangan</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Nasi Ayam Musekh</h3>
                 <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
                   <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
                   <span>Ambil: <strong class="text-on-surface">21:00 - 22:00 WIB</strong></span>
@@ -432,7 +465,7 @@
                 </div>
                 <button
                   type="button"
-                  data-item="Paket Bento & Donburi Malam (Tokyo Kitchen)"
+                  data-item="Paket Nasi Ayam Musekh (Nasi Mandhi BosGiL Pagesangan)"
                   class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
                 >
                   Pesan Sekarang
@@ -455,7 +488,7 @@
             </div>
             <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div class="space-y-2">
-                <div class="text-base font-bold text-primary">Kemang Fresh Mart</div>
+                <div class="text-base font-bold text-primary">Toko Sayur Mbak Seh</div>
                 <h3 class="text-xl font-bold text-on-surface">Paket Sayur & Buah Segar</h3>
                 <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
                   <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
@@ -469,7 +502,7 @@
                 </div>
                 <button
                   type="button"
-                  data-item="Paket Sayur & Buah Segar (Kemang Fresh Mart)"
+                  data-item="Paket Sayur & Buah Segar (Toko Sayur Mbak Seh)"
                   class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
                 >
                   Pesan Sekarang
@@ -545,13 +578,18 @@
               </p>
             </div>
 
-            <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-surface-container-lowest shadow-sm">
+            <button
+              type="button"
+              data-modal-open="modal-lokasi"
+              class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all text-left"
+            >
               <span class="material-symbols-outlined text-2xl text-secondary">location_on</span>
               <div>
                 <div class="text-xs font-bold text-outline uppercase">Lokasi Anda</div>
-                <div class="text-base font-bold text-on-surface">Jakarta Selatan (Radius 5 km)</div>
+                <div data-loc-label-radius class="text-base font-bold text-on-surface">Surabaya (Radius 5 km)</div>
               </div>
-            </div>
+              <span class="material-symbols-outlined text-outline ml-2">edit_location_alt</span>
+            </button>
           </div>
 
           <!-- Filter Buttons -->
@@ -598,8 +636,8 @@
           >
             <div class="relative w-full aspect-[16/10] bg-surface-container">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5R0Hyj1kIZU5BGrGWS2JTHVM99PUuiBo6Fl-uiv2U-PgH_jo267ufb7UppiuXU39BNDhqxnWFsH4-Eui5OjvEdpqG0YcphRDCZ1uq6F4Z8JJWuEBUXGlRueG-KFFncM3nWsnj4T19Mwk9EVrxFomxcJoZ5BPNFlCL8YPdudBCQSCXqI66lfvsaGe50y2y5zyMXTpdydGjOGl9ywNCa2qR3hk2OPOjInff00b7PBfQnQWrYD6C2gA6jQ"
-                alt="Paket Roti & Croissant Segar"
+                src="gambar roti.png"
+                alt="Paket Roti & Croissant"
                 class="w-full h-full object-cover"
               />
               <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
@@ -608,8 +646,8 @@
             </div>
             <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div class="space-y-2">
-                <div class="text-base font-bold text-primary">Bonjour Bakery • Senopati</div>
-                <h3 class="text-xl font-bold text-on-surface">Paket Roti & Croissant Segar</h3>
+                <div class="text-base font-bold text-primary">Zaitun Bakery • Surabaya</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Roti & Croissant</h3>
                 <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
                   <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
                   <span>Ambil: <strong class="text-on-surface">20:30 - 21:30 WIB</strong></span>
@@ -622,7 +660,7 @@
                 </div>
                 <button
                   type="button"
-                  data-item="Paket Roti & Croissant Segar (Bonjour Bakery)"
+                  data-item="Paket Roti & Croissant (Zaitun Bakery)"
                   class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
                 >
                   Pesan Sekarang
@@ -638,8 +676,8 @@
           >
             <div class="relative w-full aspect-[16/10] bg-surface-container">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaLLi3cK_qyFdYH5Tcq5uop2XLVwFZe27RUEUbC2SvAYe7E0PXn6yLLXtTmA8ZrdAzgtXOlNqPMfj2rRoYWjJHHLciYKzMWi9kg7cp2fJYhBKs1GoFtu4ajFFHLctFxWg6coxkV3dsYOit5iJEvNLhLyjNKu9VUtbtTc7rvjrITuTdZmDwp9p_YfPbQmzsesRcDzBXPZ4D45VbgHAR6gpdjkP220G-GaxM6FOO_tmt0zH3OAWsXERy2A"
-                alt="Paket Bento & Donburi Malam"
+                src="gambar nasi.png"
+                alt="Nasi Ayam Musekh"
                 class="w-full h-full object-cover"
               />
               <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-sm">
@@ -648,8 +686,8 @@
             </div>
             <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div class="space-y-2">
-                <div class="text-base font-bold text-primary">Tokyo Kitchen • SCBD</div>
-                <h3 class="text-xl font-bold text-on-surface">Paket Bento & Donburi Malam</h3>
+                <div class="text-base font-bold text-primary">Nasi Mandhi BosGiL Pagesangan</div>
+                <h3 class="text-xl font-bold text-on-surface">Paket Nasi Ayam Musekh</h3>
                 <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
                   <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
                   <span>Ambil: <strong class="text-on-surface">21:00 - 22:00 WIB</strong></span>
@@ -662,7 +700,7 @@
                 </div>
                 <button
                   type="button"
-                  data-item="Paket Bento & Donburi Malam (Tokyo Kitchen)"
+                  data-item="Paket Nasi Ayam Musekh (Nasi Mandhi BosGiL Pagesangan)"
                   class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
                 >
                   Pesan Sekarang
@@ -688,7 +726,7 @@
             </div>
             <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div class="space-y-2">
-                <div class="text-base font-bold text-primary">Kemang Fresh Mart</div>
+                <div class="text-base font-bold text-primary">Toko Sayur Mbak Seh</div>
                 <h3 class="text-xl font-bold text-on-surface">Paket Sayur & Buah Segar</h3>
                 <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
                   <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
@@ -702,7 +740,7 @@
                 </div>
                 <button
                   type="button"
-                  data-item="Paket Sayur & Buah Segar (Kemang Fresh Mart)"
+                  data-item="Paket Sayur & Buah Segar (Toko Sayur Mbak Seh)"
                   class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
                 >
                   Pesan Sekarang
@@ -718,7 +756,7 @@
           >
             <div class="relative w-full aspect-[16/10] bg-surface-container">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5R0Hyj1kIZU5BGrGWS2JTHVM99PUuiBo6Fl-uiv2U-PgH_jo267ufb7UppiuXU39BNDhqxnWFsH4-Eui5OjvEdpqG0YcphRDCZ1uq6F4Z8JJWuEBUXGlRueG-KFFncM3nWsnj4T19Mwk9EVrxFomxcJoZ5BPNFlCL8YPdudBCQSCXqI66lfvsaGe50y2y5zyMXTpdydGjOGl9ywNCa2qR3hk2OPOjInff00b7PBfQnQWrYD6C2gA6jQ"
+                src="gambar roti.png"
                 alt="Paket Pastry & Kue Sore"
                 class="w-full h-full object-cover"
               />
@@ -728,7 +766,7 @@
             </div>
             <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div class="space-y-2">
-                <div class="text-base font-bold text-primary">Kopi & Roti Nusantara • Blok M</div>
+                <div class="text-base font-bold text-primary">ROTI IN Tjwan Bo • Surabaya</div>
                 <h3 class="text-xl font-bold text-on-surface">Paket Pastry & Kue Sore</h3>
                 <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
                   <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
@@ -758,7 +796,7 @@
           >
             <div class="relative w-full aspect-[16/10] bg-surface-container">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa1lgj3Kh_df4jAhfNgn6JHIy1_ZGWBiZzZMtDBCBDtk1MVP8-XkD270G_ZAx-10fezvgqDLM2zX4Kr4sPzBvv0tz5TEgJRgky-KCxTWxmUwVs3zS0wNNn5_S-6sHRHyZsXuyqGOxcoEDtMCk8awcJxR0Nl08DxCYVj8tfnA-WkIAiG1JXddiILZ3orsURJH849LFn7IWu-v_wwYqx7vGjHrz3a3uiP9HLc2ha96sYDXE53gd-oSun6A"
+                src="gambar nasi.png"
                 alt="Paket Nasi Lauk Rumahan"
                 class="w-full h-full object-cover"
               />
@@ -768,7 +806,7 @@
             </div>
             <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div class="space-y-2">
-                <div class="text-base font-bold text-primary">Dapur Ibu • Tebet</div>
+                <div class="text-base font-bold text-primary">Dadar Beredar • Surabaya</div>
                 <h3 class="text-xl font-bold text-on-surface">Paket Nasi & Lauk Rumahan</h3>
                 <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
                   <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
@@ -782,7 +820,7 @@
                 </div>
                 <button
                   type="button"
-                  data-item="Paket Nasi & Lauk Rumahan (Dapur Ibu)"
+                  data-item="Paket Nasi & Lauk Rumahan (Dadar Beredar)"
                   class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
                 >
                   Pesan Sekarang
@@ -808,7 +846,7 @@
             </div>
             <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div class="space-y-2">
-                <div class="text-base font-bold text-primary">Segar Jaya Market • Pondok Indah</div>
+                <div class="text-base font-bold text-primary">KEMAYUR SUPPLIER SAYUR • SURABAYA</div>
                 <h3 class="text-xl font-bold text-on-surface">Paket Buah Tropis & Sayur</h3>
                 <div class="flex items-center gap-2 text-base text-on-surface-variant pt-1">
                   <span class="material-symbols-outlined text-xl text-secondary">schedule</span>
@@ -822,7 +860,7 @@
                 </div>
                 <button
                   type="button"
-                  data-item="Paket Buah Tropis & Sayur (Segar Jaya Market)"
+                  data-item="Paket Buah Tropis & Sayur (KEMAYUR SUPPLIER SAYUR)"
                   class="order-btn w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_12px_rgba(232,89,12,0.3)]"
                 >
                   Pesan Sekarang
@@ -852,13 +890,15 @@
               Jangan buang makanan layak jual di akhir hari. Bergabunglah dengan 680+ mitra RESQFOOD untuk mengurangi kerugian dan menjangkau pelanggan baru.
             </p>
             <div class="pt-2">
-              <a
-                href="#form-mitra"
+              <!-- Tombol ini membuka modal (floating card) -->
+              <button
+                type="button"
+                data-modal-open="modal-mitra"
                 class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg shadow-[0_4px_14px_0_rgba(232,89,12,0.35)] hover:bg-secondary transition-all"
               >
                 <span>Daftar Sekarang</span>
-                <span class="material-symbols-outlined">arrow_downward</span>
-              </a>
+                <span class="material-symbols-outlined">how_to_reg</span>
+              </button>
             </div>
           </div>
 
@@ -944,7 +984,7 @@
               </div>
               <h3 class="text-xl font-bold text-on-surface">Daftar Usaha Anda</h3>
               <p class="text-base text-on-surface-variant">
-                Isi formulir singkat di bawah ini. Tim kami akan memverifikasi dalam 1x24 jam.
+                Isi formulir singkat pada tombol Daftar Sekarang. Tim kami akan memverifikasi dalam 1x24 jam.
               </p>
             </div>
 
@@ -970,83 +1010,6 @@
           </div>
         </div>
       </section>
-
-      <!-- Partner Registration Form -->
-      <section id="form-mitra" class="w-full max-w-3xl mx-auto px-6 py-16 lg:py-20">
-        <div class="p-8 lg:p-12 rounded-3xl bg-surface-container-lowest shadow-lg space-y-8">
-          <div class="space-y-2 text-center">
-            <h2 class="text-3xl font-extrabold text-on-surface">Formulir Pendaftaran Mitra</h2>
-            <p class="text-lg text-on-surface-variant">
-              Lengkapi data usaha Anda untuk mulai bergabung dengan RESQFOOD.
-            </p>
-          </div>
-
-          <form id="mitra-form" class="space-y-6">
-            <div>
-              <label for="mitra-nama" class="block text-base font-bold text-on-surface mb-2">
-                Nama Restoran / Toko Roti
-              </label>
-              <input
-                id="mitra-nama"
-                type="text"
-                required
-                placeholder="Contoh: Toko Roti Harapan"
-                class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label for="mitra-kategori" class="block text-base font-bold text-on-surface mb-2">
-                  Kategori Usaha
-                </label>
-                <select
-                  id="mitra-kategori"
-                  class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
-                >
-                  <option>Restoran / Rumah Makan</option>
-                  <option>Toko Roti & Kue (Bakery)</option>
-                  <option>Kafe / Kedai Kopi</option>
-                  <option>Supermarket / Toko Buah</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="mitra-kota" class="block text-base font-bold text-on-surface mb-2">
-                  Kota / Area
-                </label>
-                <input
-                  id="mitra-kota"
-                  type="text"
-                  required
-                  placeholder="Contoh: Jakarta Selatan"
-                  class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="mitra-wa" class="block text-base font-bold text-on-surface mb-2">
-                Nomor WhatsApp Penanggung Jawab
-              </label>
-              <input
-                id="mitra-wa"
-                type="tel"
-                required
-                placeholder="Contoh: 081234567890"
-                class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
-              />
-            </div>
-
-            <button
-              type="submit"
-              class="w-full py-4 rounded-xl bg-primary-container text-on-primary font-bold text-lg hover:bg-primary transition-colors shadow-md"
-            >
-              Kirim Pendaftaran Mitra
-            </button>
-          </form>
-        </div>
-      </section>
     </div>
 
     <!-- ------------------------------------------------------------------- -->
@@ -1067,13 +1030,15 @@
               Salurkan kebaikan Anda untuk membantu panti asuhan, lansia, dan keluarga prasejahtera mendapatkan makanan bergizi setiap hari.
             </p>
             <div class="pt-2">
-              <a
-                href="#form-relawan"
+              <!-- Tombol ini membuka modal (floating card) -->
+              <button
+                type="button"
+                data-modal-open="modal-relawan"
                 class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg shadow-[0_4px_14px_0_rgba(232,89,12,0.35)] hover:bg-secondary transition-all"
               >
                 <span>Daftar Jadi Relawan</span>
                 <span class="material-symbols-outlined">volunteer_activism</span>
-              </a>
+              </button>
             </div>
           </div>
 
@@ -1240,70 +1205,423 @@
           </div>
         </div>
       </section>
-
-      <!-- Donor Registration Form -->
-      <section id="form-relawan" class="w-full max-w-3xl mx-auto px-6 py-16 lg:py-20">
-        <div class="p-8 lg:p-12 rounded-3xl bg-surface-container-lowest shadow-lg space-y-8">
-          <div class="space-y-2 text-center">
-            <h2 class="text-3xl font-extrabold text-on-surface">Formulir Daftar Jadi Donatur</h2>
-            <p class="text-lg text-on-surface-variant">
-              Salurkan donasi makanan atau dana secara rutin untuk membantu komunitas yang membutuhkan.
-            </p>
-          </div>
-
-          <form id="relawan-form" class="space-y-6">
-            <div>
-              <label for="relawan-nama" class="block text-base font-bold text-on-surface mb-2">
-                Nama Lengkap
-              </label>
-              <input
-                id="relawan-nama"
-                type="text"
-                required
-                placeholder="Contoh: Budi Santoso"
-                class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label for="relawan-area" class="block text-base font-bold text-on-surface mb-2">
-                  Area Domisili
-                </label>
-                <input
-                  id="relawan-area"
-                  type="text"
-                  required
-                  placeholder="Contoh: Tebet, Jakarta Selatan"
-                  class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label for="relawan-wa" class="block text-base font-bold text-on-surface mb-2">
-                  Nomor WhatsApp
-                </label>
-                <input
-                  id="relawan-wa"
-                  type="tel"
-                  required
-                  placeholder="Contoh: 081234567890"
-                  class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              class="w-full py-4 rounded-xl bg-primary-container text-on-primary font-bold text-lg hover:bg-primary transition-colors shadow-md"
-            >
-              Daftar Sebagai Donatur
-            </button>
-          </form>
-        </div>
-      </section>
     </div>
   </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: FORMULIR PENDAFTARAN MITRA                                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="modal-mitra"
+    class="modal-overlay fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-mitra-title"
+  >
+    <div class="modal-card relative w-full max-w-xl max-h-[90vh] overflow-y-auto p-8 lg:p-10 rounded-3xl bg-surface-container-lowest shadow-2xl space-y-8">
+      <button
+        type="button"
+        data-modal-close
+        aria-label="Tutup"
+        class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"
+      >
+        <span class="material-symbols-outlined">close</span>
+      </button>
+
+      <div class="space-y-2 text-center">
+        <h2 id="modal-mitra-title" class="text-3xl font-extrabold text-on-surface">Formulir Pendaftaran Mitra</h2>
+        <p class="text-lg text-on-surface-variant">
+          Lengkapi data usaha Anda untuk mulai bergabung dengan RESQFOOD.
+        </p>
+      </div>
+
+      <form id="mitra-form" class="space-y-6">
+        <div>
+          <label for="mitra-nama" class="block text-base font-bold text-on-surface mb-2">
+            Nama Restoran / Toko Roti
+          </label>
+          <input
+            id="mitra-nama"
+            type="text"
+            required
+            placeholder="Masukkan nama toko/restoran Anda"
+            class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="mitra-kategori" class="block text-base font-bold text-on-surface mb-2">
+              Kategori Usaha
+            </label>
+            <select
+              id="mitra-kategori"
+              class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+            >
+              <option>Restoran / Rumah Makan</option>
+              <option>Toko Roti & Kue (Bakery)</option>
+              <option>Kafe / Kedai Kopi</option>
+              <option>Supermarket / Toko Buah</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mitra-kota" class="block text-base font-bold text-on-surface mb-2">
+              Kota / Area
+            </label>
+            <input
+              id="mitra-kota"
+              type="text"
+              required
+              placeholder="Contoh: Surabaya"
+              class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="mitra-wa" class="block text-base font-bold text-on-surface mb-2">
+            Nomor WhatsApp Penanggung Jawab
+          </label>
+          <input
+            id="mitra-wa"
+            type="tel"
+            required
+            placeholder="Contoh: 081234567890"
+            class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 rounded-xl bg-primary-container text-on-primary font-bold text-lg hover:bg-primary transition-colors shadow-md"
+        >
+          Kirim Pendaftaran Mitra
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: FORMULIR DAFTAR JADI DONATUR / RELAWAN                         -->
+  <!-- ===================================================================== -->
+  <div
+    id="modal-relawan"
+    class="modal-overlay fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-relawan-title"
+  >
+    <div class="modal-card relative w-full max-w-xl max-h-[90vh] overflow-y-auto p-8 lg:p-10 rounded-3xl bg-surface-container-lowest shadow-2xl space-y-8">
+      <button
+        type="button"
+        data-modal-close
+        aria-label="Tutup"
+        class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"
+      >
+        <span class="material-symbols-outlined">close</span>
+      </button>
+
+      <div class="space-y-2 text-center">
+        <h2 id="modal-relawan-title" class="text-3xl font-extrabold text-on-surface">Formulir Daftar Jadi Donatur</h2>
+        <p class="text-lg text-on-surface-variant">
+          Salurkan donasi makanan atau dana secara rutin untuk membantu komunitas yang membutuhkan.
+        </p>
+      </div>
+
+      <form id="relawan-form" class="space-y-6">
+        <div>
+          <label for="relawan-nama" class="block text-base font-bold text-on-surface mb-2">
+            Nama Lengkap
+          </label>
+          <input
+            id="relawan-nama"
+            type="text"
+            required
+            placeholder="Masukkan nama anda"
+            class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="relawan-area" class="block text-base font-bold text-on-surface mb-2">
+              Area Domisili
+            </label>
+            <input
+              id="relawan-area"
+              type="text"
+              required
+              placeholder="Contoh: Surabaya, Jawa Timur"
+              class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+            />
+          </div>
+
+          <div>
+            <label for="relawan-wa" class="block text-base font-bold text-on-surface mb-2">
+              Nomor WhatsApp
+            </label>
+            <input
+              id="relawan-wa"
+              type="tel"
+              required
+              placeholder="Contoh: 081234567890"
+              class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 rounded-xl bg-primary-container text-on-primary font-bold text-lg hover:bg-primary transition-colors shadow-md"
+        >
+          Daftar Sebagai Donatur
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PESAN MAKANAN                                                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="modal-pesan"
+    class="modal-overlay fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-pesan-title"
+  >
+    <div class="modal-card relative w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 lg:p-8 rounded-3xl bg-surface-container-lowest shadow-2xl space-y-6">
+      <button
+        type="button"
+        data-modal-close
+        aria-label="Tutup"
+        class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"
+      >
+        <span class="material-symbols-outlined">close</span>
+      </button>
+
+      <h2 id="modal-pesan-title" class="text-2xl font-extrabold text-on-surface pr-10">Konfirmasi Pesanan</h2>
+
+      <!-- Ringkasan produk -->
+      <div class="flex gap-4 p-3 rounded-2xl bg-surface-container-low">
+        <img id="order-img" src="" alt="" class="w-24 h-24 rounded-xl object-cover bg-surface-container flex-shrink-0" />
+        <div class="flex-1 min-w-0">
+          <div id="order-vendor" class="text-sm font-bold text-primary"></div>
+          <div id="order-name" class="text-base font-bold text-on-surface"></div>
+          <div class="flex items-center gap-1.5 text-sm text-on-surface-variant mt-0.5">
+            <span class="material-symbols-outlined text-base text-secondary">schedule</span>
+            <span id="order-time"></span>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span id="order-unit" class="text-lg font-extrabold text-primary"></span>
+            <div class="flex items-center gap-1 rounded-full bg-surface-container-lowest shadow-sm">
+              <button type="button" id="order-minus" aria-label="Kurangi" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-lg">remove</span>
+              </button>
+              <span id="order-qty" class="w-6 text-center font-bold text-on-surface">1</span>
+              <button type="button" id="order-plus" aria-label="Tambah" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-lg">add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form id="order-form" class="space-y-6">
+        <!-- Nama pemesan -->
+        <div>
+          <label for="order-nama" class="block text-base font-bold text-on-surface mb-2">Nama Pemesan</label>
+          <input
+            id="order-nama"
+            type="text"
+            required
+            placeholder="Masukkan nama Anda"
+            class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+          />
+        </div>
+
+        <!-- Metode pengambilan -->
+        <div class="space-y-3">
+          <div class="text-base font-bold text-on-surface">Metode Pengambilan</div>
+
+          <label class="order-method flex items-center gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-all">
+            <input type="radio" name="order-method" value="pickup" class="sr-only" checked />
+            <span class="material-symbols-outlined text-3xl text-primary">storefront</span>
+            <span class="flex-1">
+              <span class="block text-base font-bold text-on-surface">Ambil di Toko</span>
+              <span class="block text-sm text-on-surface-variant">Tunjukkan bukti pesanan saat mengambil</span>
+            </span>
+            <span class="text-base font-extrabold text-primary">Gratis</span>
+          </label>
+
+          <label class="order-method flex items-center gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-all">
+            <input type="radio" name="order-method" value="delivery" class="sr-only" />
+            <span class="material-symbols-outlined text-3xl text-secondary">two_wheeler</span>
+            <span class="flex-1">
+              <span class="block text-base font-bold text-on-surface">Diantarkan</span>
+              <span id="order-distance" class="block text-sm text-on-surface-variant">± 0 km dari toko</span>
+            </span>
+            <span id="order-fee-option" class="text-base font-extrabold text-secondary">Rp 0</span>
+          </label>
+        </div>
+
+        <!-- Info pickup -->
+        <div id="order-pickup" class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-low">
+          <span class="material-symbols-outlined text-secondary mt-0.5">pin_drop</span>
+          <div class="text-sm text-on-surface-variant">
+            Ambil pesanan di <strong id="order-pickup-vendor" class="text-on-surface"></strong>
+            pada jam <strong id="order-pickup-time" class="text-on-surface"></strong>.
+          </div>
+        </div>
+
+        <!-- Lokasi pengiriman -->
+        <div id="order-delivery" class="hidden space-y-3">
+          <div class="text-base font-bold text-on-surface">Lokasi Pengiriman</div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-low">
+            <span class="material-symbols-outlined text-secondary mt-0.5">location_on</span>
+            <div class="flex-1 min-w-0">
+              <div id="order-loc-label" class="text-base font-bold text-on-surface"></div>
+              <div id="order-loc-address" class="text-sm text-on-surface-variant"></div>
+            </div>
+            <button
+              type="button"
+              data-modal-open="modal-lokasi"
+              data-from-order
+              class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-primary text-sm font-bold shadow-sm hover:bg-surface-container transition-colors"
+            >
+              Ubah
+            </button>
+          </div>
+          <textarea
+            id="order-detail"
+            rows="2"
+            placeholder="Detail alamat: nama jalan, nomor rumah, patokan (contoh: pagar hitam depan minimarket)"
+            class="w-full px-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+          ></textarea>
+        </div>
+
+        <!-- Rincian pembayaran -->
+        <div class="space-y-2 pt-4 border-t border-surface-container">
+          <div class="flex justify-between text-base text-on-surface-variant">
+            <span id="order-sub-label">Subtotal</span>
+            <span id="order-subtotal" class="font-semibold text-on-surface"></span>
+          </div>
+          <div class="flex justify-between text-base text-on-surface-variant">
+            <span>Biaya pengantaran</span>
+            <span id="order-fee" class="font-semibold text-on-surface"></span>
+          </div>
+          <div class="flex justify-between text-xl font-extrabold text-on-surface pt-2">
+            <span>Total</span>
+            <span id="order-total" class="text-primary"></span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          id="order-submit"
+          class="w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_14px_0_rgba(232,89,12,0.35)]"
+        >
+          Pesan Sekarang
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PILIH LOKASI                                                   -->
+  <!-- ===================================================================== -->
+  <div
+    id="modal-lokasi"
+    class="modal-overlay fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-lokasi-title"
+  >
+    <div class="modal-card relative w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 lg:p-8 rounded-3xl bg-surface-container-lowest shadow-2xl space-y-5">
+      <button
+        type="button"
+        data-modal-close
+        aria-label="Tutup"
+        class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"
+      >
+        <span class="material-symbols-outlined">close</span>
+      </button>
+
+      <div class="space-y-1 pr-10">
+        <h2 id="modal-lokasi-title" class="text-2xl font-extrabold text-on-surface">Pilih Lokasi Anda</h2>
+        <p class="text-base text-on-surface-variant">
+          Cari alamat, gunakan lokasi saat ini, atau geser pin di peta untuk menemukan makanan surplus terdekat.
+        </p>
+      </div>
+
+      <!-- Pencarian alamat -->
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+        <input
+          id="loc-search"
+          type="text"
+          autocomplete="off"
+          placeholder="Cari jalan, area, atau nama tempat"
+          class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-outline-variant bg-surface text-base text-on-surface focus:ring-2 focus:ring-primary focus:border-primary"
+        />
+        <ul
+          id="loc-results"
+          class="hidden absolute left-0 right-0 top-full mt-2 z-20 max-h-64 overflow-y-auto rounded-xl bg-surface-container-lowest shadow-xl border border-surface-container"
+        ></ul>
+      </div>
+
+      <button
+        type="button"
+        id="loc-gps"
+        class="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-primary-fixed text-primary font-bold text-base hover:bg-primary-fixed-dim transition-colors"
+      >
+        <span class="material-symbols-outlined">my_location</span>
+        <span id="loc-gps-text">Gunakan Lokasi Saya Saat Ini</span>
+      </button>
+
+      <!-- Peta -->
+      <div id="loc-map" class="w-full h-72 rounded-2xl overflow-hidden bg-surface-container" style="isolation:isolate"></div>
+
+      <!-- Alamat terpilih -->
+      <div class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-low">
+        <span class="material-symbols-outlined text-secondary mt-0.5">location_on</span>
+        <div class="flex-1 min-w-0">
+          <div id="loc-label" class="text-base font-bold text-on-surface">Surabaya</div>
+          <div id="loc-address" class="text-sm text-on-surface-variant">Surabaya, Jawa Timur, Indonesia</div>
+          <a
+            id="loc-gmaps"
+            href="https://www.google.com/maps?q=-7.2575,112.7521"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1 mt-1.5 text-sm font-bold text-primary hover:underline"
+          >
+            <span>Buka di Google Maps</span>
+            <span class="material-symbols-outlined text-base">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Radius -->
+      <div class="space-y-2">
+        <div class="text-base font-bold text-on-surface">Radius pencarian</div>
+        <div id="loc-radius" class="flex flex-wrap gap-2">
+          <button type="button" data-radius="1" class="loc-radius-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all">1 km</button>
+          <button type="button" data-radius="3" class="loc-radius-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all">3 km</button>
+          <button type="button" data-radius="5" class="loc-radius-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all">5 km</button>
+          <button type="button" data-radius="10" class="loc-radius-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all">10 km</button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="loc-confirm"
+        class="w-full py-4 rounded-xl bg-secondary-container text-on-primary font-bold text-lg hover:bg-secondary transition-colors shadow-[0_4px_14px_0_rgba(232,89,12,0.35)]"
+      >
+        Konfirmasi Lokasi
+      </button>
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- TOAST NOTIFICATION                                                    -->
@@ -1312,7 +1630,7 @@
     id="toast-notif"
     role="status"
     aria-live="polite"
-    class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-2xl bg-inverse-surface text-inverse-on-surface px-6 py-4 shadow-2xl items-center gap-3"
+    class="fixed bottom-6 right-6 z-[70] hidden max-w-sm rounded-2xl bg-inverse-surface text-inverse-on-surface px-6 py-4 shadow-2xl items-center gap-3"
   >
     <span class="material-symbols-outlined text-primary-fixed">check_circle</span>
     <span id="toast-message" class="text-base font-semibold">Berhasil!</span>
@@ -1325,9 +1643,9 @@
     <div class="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
         <img
-          src="https://lh3.googleusercontent.com/aida/AEtjO1UgCqEcxdUgMU4OFqwZSVRDRSPB__g_BGnVZdBYsepn-uMxAGLCzAZTGMsssItAqDCBJjmuNLTgyXf6fS6DvhPFmScHVfDWMlgkLS5E6TCsGHQcoyb-9-SpQHsr0gDiibi_XBWyFGRumFJm6aOxLpMYVcHTL7Xzzki67h2O_s2h-T84SbuUCwoqduZndxQYAUlQAQDqgmj-S3lhnFHYWnCAeMCO7g6lNbR4Y5_uZsY7FopI2WsiVSK_gYTz"
+          src="logo resqfood.jpeg"
           alt="RESQFOOD Brand Logo"
-          class="h-7 w-auto object-contain"
+          class="h-12 w-12 rounded-full object-cover ring-2 ring-primary-fixed shadow-sm"
         />
         <span class="text-xl font-extrabold text-primary">RESQFOOD</span>
       </div>
@@ -1339,7 +1657,7 @@
         <a href="#donasi-komunitas" data-nav="donasi-komunitas" class="hover:text-primary transition-colors">Donasi Komunitas</a>
       </nav>
 
-      <p class="text-base text-on-surface-variant">© 2025 RESQFOOD Indonesia.</p>
+      <p class="text-base text-on-surface-variant">© 2026 RESQFOOD Indonesia.</p>
     </div>
   </footer>
 
@@ -1362,6 +1680,15 @@
       };
 
       let toastTimer = null;
+      let returnToModal = null; // modal yang dibuka kembali setelah pemilih lokasi ditutup
+      let orderApi = null;
+      let currentLocation = {
+        lat: -7.2575,
+        lng: 112.7521,
+        label: 'Surabaya',
+        address: 'Surabaya, Jawa Timur, Indonesia',
+        radius: 5,
+      };
 
       /**
        * Menampilkan notifikasi toast sementara di pojok kanan bawah.
@@ -1379,10 +1706,44 @@
       }
 
       /**
+       * Membuka / menutup modal (floating card).
+       */
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        setTimeout(() => modal.querySelector('input')?.focus(), 50);
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+
+        // Jika pemilih lokasi dibuka dari form pesanan, kembali ke form pesanan
+        if (modal.id === 'modal-lokasi' && returnToModal) {
+          const id = returnToModal;
+          returnToModal = null;
+          openModal(id);
+          if (orderApi) orderApi.render();
+        }
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-overlay').forEach(closeModal);
+      }
+
+      /**
        * Berpindah antar halaman SPA dan memperbarui status aktif navigasi.
        */
       function switchPage(targetId, updateHash = true) {
         if (!VALID_PAGES.includes(targetId)) return;
+
+        returnToModal = null;
+        closeAllModals();
 
         DOM.pages.forEach((page) => {
           page.classList.toggle('hidden', page.id !== `page-${targetId}`);
@@ -1470,7 +1831,7 @@
         document.addEventListener('click', (event) => {
           const orderBtn = event.target.closest('.order-btn');
           if (orderBtn) {
-            showToast(`Pesanan dipilih: ${orderBtn.dataset.item}`);
+            if (orderApi) orderApi.open(orderBtn);
             return;
           }
 
@@ -1482,24 +1843,474 @@
       }
 
       /**
+       * Inisialisasi modal: buka lewat tombol, tutup lewat X, klik area gelap, atau Esc.
+       */
+      function initModals() {
+        document.addEventListener('click', (event) => {
+          const openBtn = event.target.closest('[data-modal-open]');
+          if (openBtn) {
+            event.preventDefault();
+            openModal(openBtn.dataset.modalOpen);
+            return;
+          }
+
+          if (
+            event.target.closest('[data-modal-close]') ||
+            event.target.classList.contains('modal-overlay')
+          ) {
+            closeModal(event.target.closest('.modal-overlay'));
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') closeAllModals();
+        });
+      }
+
+      /**
        * Inisialisasi submit handler untuk formulir Mitra dan Donatur.
        */
       function initForms() {
         if (DOM.mitraForm) {
           DOM.mitraForm.addEventListener('submit', (event) => {
             event.preventDefault();
-            showToast('Pendaftaran Mitra berhasil dikirim! Tim kami akan segera menghubungi Anda.');
             DOM.mitraForm.reset();
+            closeAllModals();
+            showToast('Pendaftaran Mitra berhasil dikirim! Tim kami akan segera menghubungi Anda.');
           });
         }
 
         if (DOM.donorForm) {
           DOM.donorForm.addEventListener('submit', (event) => {
             event.preventDefault();
-            showToast('Terima kasih telah mendaftar sebagai Donatur RESQFOOD!');
             DOM.donorForm.reset();
+            closeAllModals();
+            showToast('Terima kasih telah mendaftar sebagai Donatur RESQFOOD!');
           });
         }
+      }
+
+      /**
+       * Pemilih lokasi: peta Leaflet + OpenStreetMap, pencarian alamat,
+       * GPS perangkat, pin yang bisa digeser, dan radius pencarian.
+       */
+      function initLocation() {
+        const DEFAULT_LOC = {
+          lat: -7.2575,
+          lng: 112.7521,
+          label: 'Surabaya',
+          address: 'Surabaya, Jawa Timur, Indonesia',
+          radius: 5,
+        };
+        const STORAGE_KEY = 'resqfood-location';
+
+        let saved = { ...DEFAULT_LOC };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) saved = { ...DEFAULT_LOC, ...JSON.parse(raw) };
+        } catch (e) {}
+
+        let draft = { ...saved };
+        let map = null;
+        let marker = null;
+        let circle = null;
+        let reverseId = 0;
+        let searchTimer = null;
+
+        const el = {
+          search: document.getElementById('loc-search'),
+          results: document.getElementById('loc-results'),
+          gps: document.getElementById('loc-gps'),
+          gpsText: document.getElementById('loc-gps-text'),
+          label: document.getElementById('loc-label'),
+          address: document.getElementById('loc-address'),
+          gmaps: document.getElementById('loc-gmaps'),
+          radiusBtns: document.querySelectorAll('.loc-radius-btn'),
+          confirm: document.getElementById('loc-confirm'),
+        };
+
+        function applySavedToPage() {
+          currentLocation = { ...saved };
+          document.querySelectorAll('[data-loc-label]').forEach((n) => {
+            n.textContent = `${saved.label} (${saved.radius} km)`;
+          });
+          document.querySelectorAll('[data-loc-label-radius]').forEach((n) => {
+            n.textContent = `${saved.label} (Radius ${saved.radius} km)`;
+          });
+        }
+
+        function shortLabel(addr, fallback) {
+          if (!addr) return fallback;
+          const area = addr.suburb || addr.village || addr.city_district || addr.neighbourhood || '';
+          const city = addr.city || addr.town || addr.municipality || addr.county || addr.state_district || '';
+          const parts = [area, city].filter(Boolean);
+          const unique = parts.filter((v, i) => parts.indexOf(v) === i);
+          return unique.join(', ') || fallback;
+        }
+
+        function renderDraft() {
+          el.label.textContent = draft.label;
+          el.address.textContent = draft.address;
+          el.gmaps.href = `https://www.google.com/maps?q=${draft.lat},${draft.lng}`;
+
+          el.radiusBtns.forEach((btn) => {
+            const active = Number(btn.dataset.radius) === draft.radius;
+            btn.classList.toggle('bg-primary-container', active);
+            btn.classList.toggle('text-on-primary', active);
+            btn.classList.toggle('bg-surface-container', !active);
+            btn.classList.toggle('text-on-surface-variant', !active);
+          });
+
+          if (marker) marker.setLatLng([draft.lat, draft.lng]);
+          if (circle) {
+            circle.setLatLng([draft.lat, draft.lng]);
+            circle.setRadius(draft.radius * 1000);
+          }
+        }
+
+        async function reverseGeocode(lat, lng) {
+          const myId = ++reverseId;
+          el.label.textContent = 'Mencari alamat...';
+          el.address.textContent = 'Mohon tunggu sebentar';
+          try {
+            const res = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=17&addressdetails=1&accept-language=id`
+            );
+            const data = await res.json();
+            if (myId !== reverseId) return;
+            draft.label = shortLabel(data.address, 'Lokasi terpilih');
+            draft.address = data.display_name || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+          } catch (e) {
+            if (myId !== reverseId) return;
+            draft.label = 'Lokasi terpilih';
+            draft.address = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+          }
+          renderDraft();
+        }
+
+        function setPosition(lat, lng, { pan = true, reverse = true } = {}) {
+          draft.lat = lat;
+          draft.lng = lng;
+          renderDraft();
+          if (pan && map) map.setView([lat, lng], Math.max(map.getZoom(), 15));
+          if (reverse) reverseGeocode(lat, lng);
+        }
+
+        function ensureMap() {
+          if (map) {
+            map.invalidateSize();
+            map.setView([draft.lat, draft.lng], 15);
+            renderDraft();
+            return;
+          }
+          if (typeof L === 'undefined') {
+            document.getElementById('loc-map').innerHTML =
+              '<div class="h-full flex items-center justify-center text-on-surface-variant p-6 text-center">Peta gagal dimuat. Periksa koneksi internet Anda.</div>';
+            return;
+          }
+
+          map = L.map('loc-map', { zoomControl: true }).setView([draft.lat, draft.lng], 15);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap',
+          }).addTo(map);
+
+          const pinIcon = L.divIcon({
+            className: '',
+            html: '<span class="loc-pin">location_on</span>',
+            iconSize: [44, 44],
+            iconAnchor: [22, 42],
+          });
+
+          marker = L.marker([draft.lat, draft.lng], { icon: pinIcon, draggable: true }).addTo(map);
+          circle = L.circle([draft.lat, draft.lng], {
+            radius: draft.radius * 1000,
+            color: '#0f5132',
+            weight: 2,
+            fillColor: '#0f5132',
+            fillOpacity: 0.1,
+          }).addTo(map);
+
+          marker.on('dragend', () => {
+            const p = marker.getLatLng();
+            setPosition(p.lat, p.lng, { pan: false });
+          });
+          map.on('click', (e) => setPosition(e.latlng.lat, e.latlng.lng, { pan: false }));
+
+          renderDraft();
+        }
+
+        function hideResults() {
+          el.results.classList.add('hidden');
+          el.results.innerHTML = '';
+        }
+
+        async function searchPlaces(query) {
+          try {
+            const res = await fetch(
+              `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&countrycodes=id&limit=5&addressdetails=1&accept-language=id`
+            );
+            const data = await res.json();
+            el.results.innerHTML = '';
+
+            if (!data.length) {
+              el.results.innerHTML =
+                '<li class="px-4 py-3 text-sm text-on-surface-variant">Alamat tidak ditemukan. Coba kata kunci lain.</li>';
+            } else {
+              data.forEach((item) => {
+                const li = document.createElement('li');
+                li.className =
+                  'flex items-start gap-3 px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors';
+                li.innerHTML =
+                  '<span class="material-symbols-outlined text-secondary mt-0.5">location_on</span><span class="text-sm text-on-surface"></span>';
+                li.lastElementChild.textContent = item.display_name;
+                li.addEventListener('click', () => {
+                  draft.label = shortLabel(item.address, item.name || 'Lokasi terpilih');
+                  draft.address = item.display_name;
+                  el.search.value = '';
+                  hideResults();
+                  setPosition(parseFloat(item.lat), parseFloat(item.lon), { reverse: false });
+                });
+                el.results.appendChild(li);
+              });
+            }
+            el.results.classList.remove('hidden');
+          } catch (e) {
+            el.results.innerHTML =
+              '<li class="px-4 py-3 text-sm text-error">Pencarian gagal. Periksa koneksi internet Anda.</li>';
+            el.results.classList.remove('hidden');
+          }
+        }
+
+        // Pencarian dengan jeda agar tidak terlalu sering memanggil server
+        el.search.addEventListener('input', () => {
+          clearTimeout(searchTimer);
+          const q = el.search.value.trim();
+          if (q.length < 3) {
+            hideResults();
+            return;
+          }
+          searchTimer = setTimeout(() => searchPlaces(q), 500);
+        });
+
+        // GPS perangkat
+        el.gps.addEventListener('click', () => {
+          if (!navigator.geolocation) {
+            showToast('Browser Anda tidak mendukung deteksi lokasi.');
+            return;
+          }
+          el.gpsText.textContent = 'Mendeteksi lokasi...';
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              el.gpsText.textContent = 'Gunakan Lokasi Saya Saat Ini';
+              setPosition(pos.coords.latitude, pos.coords.longitude);
+            },
+            () => {
+              el.gpsText.textContent = 'Gunakan Lokasi Saya Saat Ini';
+              showToast('Lokasi tidak bisa diakses. Izinkan akses lokasi di browser Anda.');
+            },
+            { enableHighAccuracy: true, timeout: 10000 }
+          );
+        });
+
+        // Radius
+        el.radiusBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            draft.radius = Number(btn.dataset.radius);
+            renderDraft();
+            if (map && circle) map.fitBounds(circle.getBounds(), { padding: [20, 20] });
+          });
+        });
+
+        // Konfirmasi
+        el.confirm.addEventListener('click', () => {
+          saved = { ...draft };
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+          applySavedToPage();
+          closeAllModals();
+          showToast(`Lokasi diatur: ${saved.label} (${saved.radius} km)`);
+        });
+
+        // Saat modal dibuka: salin lokasi tersimpan ke draft lalu tampilkan peta
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('[data-modal-open="modal-lokasi"]')) return;
+          draft = { ...saved };
+          hideResults();
+          el.search.value = '';
+          setTimeout(ensureMap, 80);
+          renderDraft();
+        });
+
+        // Tutup daftar hasil jika klik di luar kolom pencarian
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('#loc-search') && !event.target.closest('#loc-results')) hideResults();
+        });
+
+        applySavedToPage();
+        renderDraft();
+      }
+
+      /**
+       * Form pemesanan: nama, jumlah, ambil di toko / diantar, ongkir, lokasi pengiriman.
+       */
+      function initOrder() {
+        const modal = document.getElementById('modal-pesan');
+        const form = document.getElementById('order-form');
+        const el = {
+          img: document.getElementById('order-img'),
+          vendor: document.getElementById('order-vendor'),
+          name: document.getElementById('order-name'),
+          time: document.getElementById('order-time'),
+          unit: document.getElementById('order-unit'),
+          qty: document.getElementById('order-qty'),
+          minus: document.getElementById('order-minus'),
+          plus: document.getElementById('order-plus'),
+          nama: document.getElementById('order-nama'),
+          distance: document.getElementById('order-distance'),
+          feeOption: document.getElementById('order-fee-option'),
+          pickup: document.getElementById('order-pickup'),
+          pickupVendor: document.getElementById('order-pickup-vendor'),
+          pickupTime: document.getElementById('order-pickup-time'),
+          delivery: document.getElementById('order-delivery'),
+          locLabel: document.getElementById('order-loc-label'),
+          locAddress: document.getElementById('order-loc-address'),
+          detail: document.getElementById('order-detail'),
+          subLabel: document.getElementById('order-sub-label'),
+          subtotal: document.getElementById('order-subtotal'),
+          fee: document.getElementById('order-fee'),
+          total: document.getElementById('order-total'),
+          submit: document.getElementById('order-submit'),
+          methods: form.querySelectorAll('input[name="order-method"]'),
+          methodCards: form.querySelectorAll('.order-method'),
+        };
+
+        const MAX_QTY = 5;
+        let order = null;
+
+        const rupiah = (n) => 'Rp ' + n.toLocaleString('id-ID');
+
+        // Jarak simulasi per toko (1,0 - 7,4 km). Ganti dengan perhitungan koordinat asli jika sudah ada backend.
+        function distanceFor(vendor) {
+          let h = 0;
+          for (const c of vendor) h = (h * 31 + c.charCodeAt(0)) % 997;
+          return 1 + (h % 65) / 10;
+        }
+
+        // Ongkir: Rp 4.000 + Rp 1.500 per km, dibulatkan ke Rp 500
+        function feeFor(km) {
+          return Math.round((4000 + km * 1500) / 500) * 500;
+        }
+
+        function render() {
+          if (!order) return;
+          const isDelivery = order.method === 'delivery';
+          const fee = isDelivery ? order.fee : 0;
+          const subtotal = order.price * order.qty;
+
+          el.img.src = order.img;
+          el.img.alt = order.name;
+          el.vendor.textContent = order.vendor;
+          el.name.textContent = order.name;
+          el.time.textContent = `Ambil: ${order.time}`;
+          el.unit.textContent = rupiah(order.price);
+          el.qty.textContent = order.qty;
+
+          el.distance.textContent = `± ${order.km.toFixed(1).replace('.', ',')} km dari toko`;
+          el.feeOption.textContent = rupiah(order.fee);
+
+          el.pickup.classList.toggle('hidden', isDelivery);
+          el.delivery.classList.toggle('hidden', !isDelivery);
+          el.detail.required = isDelivery;
+          el.pickupVendor.textContent = order.vendor;
+          el.pickupTime.textContent = order.time;
+
+          el.locLabel.textContent = currentLocation.label;
+          el.locAddress.textContent = currentLocation.address;
+
+          el.methodCards.forEach((card) => {
+            const input = card.querySelector('input');
+            const active = input.checked;
+            card.classList.toggle('border-primary-container', active);
+            card.classList.toggle('bg-primary-fixed/40', active);
+            card.classList.toggle('border-outline-variant', !active);
+          });
+
+          el.subLabel.textContent = `Subtotal (${order.qty}x)`;
+          el.subtotal.textContent = rupiah(subtotal);
+          el.fee.textContent = isDelivery ? rupiah(fee) : 'Gratis';
+          el.total.textContent = rupiah(subtotal + fee);
+          el.submit.textContent = `Pesan Sekarang • ${rupiah(subtotal + fee)}`;
+        }
+
+        function open(btn) {
+          const card = btn.closest('article');
+          if (!card) return;
+
+          const vendor = card.querySelector('div.text-primary')?.textContent.trim() || '';
+          const priceText = card.querySelector('span.text-2xl')?.textContent || '0';
+          const km = distanceFor(vendor);
+
+          order = {
+            vendor,
+            name: card.querySelector('h3')?.textContent.trim() || '',
+            time: card.querySelector('strong')?.textContent.trim() || '',
+            img: card.querySelector('img')?.getAttribute('src') || '',
+            price: parseInt(priceText.replace(/\D/g, ''), 10) || 0,
+            qty: 1,
+            method: 'pickup',
+            km,
+            fee: feeFor(km),
+          };
+
+          form.reset();
+          el.methods[0].checked = true;
+          render();
+          openModal('modal-pesan');
+        }
+
+        el.minus.addEventListener('click', () => {
+          if (order && order.qty > 1) { order.qty -= 1; render(); }
+        });
+        el.plus.addEventListener('click', () => {
+          if (order && order.qty < MAX_QTY) { order.qty += 1; render(); }
+          else if (order) showToast(`Maksimal ${MAX_QTY} paket per pesanan.`);
+        });
+
+        el.methods.forEach((input) => {
+          input.addEventListener('change', () => {
+            if (!order) return;
+            order.method = input.value;
+            render();
+          });
+        });
+
+        // Tombol "Ubah" lokasi: sembunyikan form pesanan, pemilih lokasi dibuka oleh handler modal umum
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('[data-from-order]')) return;
+          returnToModal = 'modal-pesan';
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (!order) return;
+
+          const isDelivery = order.method === 'delivery';
+          const total = order.price * order.qty + (isDelivery ? order.fee : 0);
+          const nama = el.nama.value.trim();
+          const info = isDelivery
+            ? `akan diantar ke ${currentLocation.label}`
+            : `ambil di ${order.vendor} jam ${order.time}`;
+
+          closeAllModals();
+          showToast(`Terima kasih ${nama}! ${order.qty}x ${order.name} (${rupiah(total)}) ${info}.`);
+          order = null;
+        });
+
+        orderApi = { open, render };
       }
 
       // Jalankan seluruh modul aplikasi
@@ -1507,6 +2318,9 @@
       initCategoryFilter();
       initActionHandlers();
       initForms();
+      initModals();
+      initLocation();
+      initOrder();
     });
   </script>
 </body>
